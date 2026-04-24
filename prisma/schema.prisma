@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model blocked_slots {
+  id        String   @id
+  date      DateTime @db.Date
+  startTime String
+  endTime   String
+  reason    String?
+  createdAt DateTime @default(now())
+}
+
+model blog_posts {
+  id          String    @id
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  imageUrl    String?
+  category    String
+  readTime    String
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime
+}
+
+model bookings {
+  id        String        @id
+  userId    String?
+  serviceId String
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
+  status    BookingStatus @default(PENDING)
+  firstName String
+  lastName  String
+  phone     String
+  email     String
+  note      String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime
+  services  services      @relation(fields: [serviceId], references: [id])
+  users     users?        @relation(fields: [userId], references: [id])
+  reviews   reviews?
+}
+
+model gallery {
+  id        String   @id
+  imageUrl  String
+  alt       String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model haircut_styles {
+  id          String        @id
+  name        String        @unique
+  createdAt   DateTime      @default(now())
+  user_styles user_styles[]
+}
+
+model reviews {
+  id        String   @id
+  userId    String?
+  bookingId String   @unique
+  rating    Int
+  text      String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  bookings  bookings @relation(fields: [bookingId], references: [id])
+  users     users?   @relation(fields: [userId], references: [id])
+}
+
+model services {
+  id              String     @id
+  name            String
+  category        String
+  description     String
+  durationMinutes Int
+  price           Decimal    @db.Decimal(10, 2)
+  imageUrl        String?
+  active          Boolean    @default(true)
+  order           Int        @default(0)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime
+  bookings        bookings[]
+}
+
+model user_styles {
+  id             String         @id
+  userId         String
+  styleId        String
+  haircut_styles haircut_styles @relation(fields: [styleId], references: [id], onDelete: Cascade)
+  users          users          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, styleId])
+}
+
+model users {
+  id           String        @id
+  email        String        @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         Role          @default(CLIENT)
+  consent      Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  lastLogin    DateTime?
+  updatedAt    DateTime
+  bookings     bookings[]
+  reviews      reviews[]
+  user_styles  user_styles[]
+}
+
+model working_hours {
+  id        String   @id
+  dayOfWeek Int      @unique
+  openTime  String
+  closeTime String
+  isClosed  Boolean  @default(false)
+  updatedAt DateTime
+}
+
+model home_slides {
+  id        String   @id
+  imageUrl  String
+  alt       String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+}
