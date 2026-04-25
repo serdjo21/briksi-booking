@@ -7,7 +7,7 @@ export default function MainLayout({
 }) {
   return (
     <div className="min-h-screen bg-canvas">
-      <main className="max-w-md mx-auto pb-28">
+      <main className="max-w-md mx-auto pb-32">
         {children}
       </main>
       <BottomNav />

@@ -180,3 +180,10 @@ export async function getBookingsForDate(date: Date) {
     },
   });
 }
+
+export async function getTodayWorkingHours() {
+  const today = new Date().getDay();
+  return prisma.working_hours.findUnique({
+    where: { dayOfWeek: today },
+  });
+}

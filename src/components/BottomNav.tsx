@@ -67,7 +67,7 @@ export function BottomNav() {
           );
         })}
       </div>
-      <div className="safe-bottom" />
+      <div className=" h-2 safe-bottom" />
     </nav>
   );
 }
