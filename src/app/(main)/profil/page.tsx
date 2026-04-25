@@ -1,8 +1,8 @@
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/../auth";
 import { logoutAction } from "./actions";
 import { ProfileMenuItem } from "@/components/ProfileMenuItem";
-import { LogOut, Trash2 } from "lucide-react";
+import { LogOut, Trash2, User as UserIcon } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export default async function ProfilPage() {
   const session = await auth();
 
   if (!session?.user) {
-    redirect("/login");
+    return <GuestProfile />;
   }
 
   const initials =
@@ -102,6 +102,65 @@ export default async function ProfilPage() {
           icon={<Trash2 className="w-4 h-4" strokeWidth={1.8} />}
           danger
         />
+      </div>
+    </div>
+  );
+}
+
+function GuestProfile() {
+  return (
+    <div className="pb-8">
+      <div className="px-6 pt-12">
+        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+          Profil
+        </h1>
+      </div>
+
+      <div className="px-6 mt-12 text-center">
+        <div className="inline-flex w-14 h-14 rounded-full bg-surface border border-line items-center justify-center mb-5">
+          <UserIcon className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
+        </div>
+        <p className="text-ink font-semibold text-base">
+          Prijavi se za pristup profilu
+        </p>
+        <p className="text-sm text-ink-muted mt-2 max-w-xs mx-auto leading-relaxed">
+          Sve tvoje rezervacije, stilovi i podaci na jednom mestu.
+        </p>
+
+        <Link
+          href="/login"
+          className="inline-block mt-8 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
+        >
+          Prijavi se
+        </Link>
+
+        <Link
+          href="/register"
+          className="block mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
+        >
+          Nemaš nalog? <span className="text-ink-muted">Registruj se</span>
+        </Link>
+      </div>
+
+      {/* Pravne stavke dostupne i gostima */}
+      <div className="mt-12">
+        <p className="px-6 text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold mb-3">
+          O Briksi-ju
+        </p>
+        <div className="border-t border-line">
+          <ProfileMenuItem href="/profil/lokacija" label="Lokacija i kontakt" />
+          <ProfileMenuItem href="/profil/galerija" label="Galerija" />
+        </div>
+      </div>
+
+      <div className="mt-8">
+        <p className="px-6 text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold mb-3">
+          Pravno
+        </p>
+        <div className="border-t border-line">
+          <ProfileMenuItem href="/profil/uslovi" label="Uslovi korišćenja" />
+          <ProfileMenuItem href="/profil/privatnost" label="Zaštita podataka" />
+        </div>
       </div>
     </div>
   );
