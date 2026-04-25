@@ -13,15 +13,15 @@ export async function GET(request: Request) {
     return NextResponse.json({ slots: [] });
   }
 
-  const date = new Date(dateStr);
-  date.setHours(0, 0, 0, 0);
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));
 
   const service = await prisma.services.findUnique({
     where: { id: serviceId },
   });
   if (!service) return NextResponse.json({ slots: [] });
 
-  const dayOfWeek = date.getDay();
+  const dayOfWeek = date.getUTCDay();
   const wh = await prisma.working_hours.findUnique({ where: { dayOfWeek } });
   if (!wh || wh.isClosed) return NextResponse.json({ slots: [] });
 
@@ -37,38 +37,44 @@ export async function GET(request: Request) {
 
   const now = new Date();
   const isToday =
-    date.getFullYear() === now.getFullYear() &&
-    date.getMonth() === now.getMonth() &&
-    date.getDate() === now.getDate();
+    date.getUTCFullYear() === now.getFullYear() &&
+    date.getUTCMonth() === now.getMonth() &&
+    date.getUTCDate() === now.getDate();
 
-  const available = slots.filter((slot) => {
+  const slotsWithStatus = slots.map((slot) => {
     const slotStart = toMinutes(slot.start);
     const slotEnd = toMinutes(slot.end);
 
     // Past time check (samo za današnji dan)
     if (isToday) {
       const nowMin = now.getHours() * 60 + now.getMinutes();
-      if (slotStart <= nowMin + 30) return false; // bar 30min unapred
+      if (slotStart <= nowMin + 30) {
+        return { ...slot, available: false, reason: "past" as const };
+      }
     }
 
-    // Blocked slots
+    // Blocked slots (npr. pauza, godišnji odmor)
     for (const b of blocked) {
       const bStart = toMinutes(b.startTime);
       const bEnd = toMinutes(b.endTime);
-      if (slotStart < bEnd && slotEnd > bStart) return false;
+      if (slotStart < bEnd && slotEnd > bStart) {
+        return { ...slot, available: false, reason: "blocked" as const };
+      }
     }
 
     // Postojeće rezervacije
     for (const e of existing) {
       const eStart = toMinutes(e.startTime);
       const eEnd = toMinutes(e.endTime);
-      if (slotStart < eEnd && slotEnd > eStart) return false;
+      if (slotStart < eEnd && slotEnd > eStart) {
+        return { ...slot, available: false, reason: "booked" as const };
+      }
     }
 
-    return true;
+    return { ...slot, available: true, reason: null };
   });
 
-  return NextResponse.json({ slots: available });
+  return NextResponse.json({ slots: slotsWithStatus });
 }
 
 function generateSlots(

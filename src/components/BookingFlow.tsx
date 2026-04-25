@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
-import { formatBookingDate, formatPrice } from "@/lib/format";
+import { formatBookingDate, formatPrice, toDateString } from "@/lib/format";
 import { createBookingAction } from "@/app/(main)/zakazi/actions";
 
 type Service = {
@@ -21,6 +21,13 @@ type UserInfo = {
   phone: string;
 };
 
+type Slot = {
+  start: string;
+  end: string;
+  available: boolean;
+  reason: "past" | "blocked" | "booked" | null;
+};
+
 export function BookingFlow({
   services,
   closedDays,
@@ -35,7 +42,10 @@ export function BookingFlow({
   const [step, setStep] = useState(1);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<{ start: string; end: string } | null>(null);
+  const [selectedSlot, setSelectedSlot] = useState<{
+    start: string;
+    end: string;
+  } | null>(null);
 
   const errorMessages: Record<string, string> = {
     invalid: "Provjeri podatke i pokušaj ponovo.",
@@ -219,7 +229,7 @@ function Step2({
   onSlotSelect: (s: { start: string; end: string }) => void;
   onBack: () => void;
 }) {
-  const [slots, setSlots] = useState<{ start: string; end: string }[]>([]);
+  const [slots, setSlots] = useState<Slot[]>([]);
   const [loading, setLoading] = useState(false);
 
   const days = useMemo(() => {
@@ -238,9 +248,10 @@ function Step2({
     setLoading(true);
     onDateChange(date);
     try {
-      const dateStr = date.toISOString().split("T")[0];
+      const dateStr = toDateString(date);
       const res = await fetch(
-        `/api/slots?date=${dateStr}&serviceId=${service.id}`
+        `/api/slots?date=${dateStr}&serviceId=${service.id}`,
+        { cache: "no-store" }
       );
       const data = await res.json();
       setSlots(data.slots);
@@ -250,6 +261,8 @@ function Step2({
       setLoading(false);
     }
   };
+
+  const allUnavailable = slots.length > 0 && slots.every((s) => !s.available);
 
   return (
     <div>
@@ -306,7 +319,7 @@ function Step2({
       {selectedDate && (
         <div className="px-6">
           <p className="text-[0.62rem] tracking-[0.2em] uppercase text-neutral-400 font-semibold mb-3">
-            Slobodni termini · {formatBookingDate(selectedDate)}
+            Termini · {formatBookingDate(selectedDate)}
           </p>
           {loading ? (
             <p className="text-sm text-neutral-500 py-8 text-center">
@@ -314,18 +327,28 @@ function Step2({
             </p>
           ) : slots.length === 0 ? (
             <p className="text-sm text-neutral-500 py-8 text-center">
-              Nema slobodnih termina za ovaj dan.
+              Salon je zatvoren ovog dana.
+            </p>
+          ) : allUnavailable ? (
+            <p className="text-sm text-neutral-500 py-8 text-center">
+              Svi termini su zauzeti za ovaj dan.
             </p>
           ) : (
             <div className="grid grid-cols-3 gap-2">
               {slots.map((slot) => {
                 const isSelected = selectedSlot?.start === slot.start;
+                const isUnavailable = !slot.available;
                 return (
                   <button
                     key={slot.start}
-                    onClick={() => onSlotSelect(slot)}
+                    disabled={isUnavailable}
+                    onClick={() =>
+                      onSlotSelect({ start: slot.start, end: slot.end })
+                    }
                     className={`py-3 text-sm font-semibold tabular-nums border transition-colors ${
-                      isSelected
+                      isUnavailable
+                        ? "bg-neutral-50 text-neutral-300 border-neutral-100 line-through cursor-not-allowed"
+                        : isSelected
                         ? "bg-black text-white border-black"
                         : "bg-white text-black border-neutral-200 hover:border-black"
                     }`}
@@ -390,7 +413,7 @@ function Step3({
       {/* Form */}
       <form action={createBookingAction} className="px-6 space-y-4">
         <input type="hidden" name="serviceId" value={service.id} />
-        <input type="hidden" name="date" value={date.toISOString()} />
+        <input type="hidden" name="date" value={toDateString(date)} />
         <input type="hidden" name="startTime" value={slot.start} />
         <input type="hidden" name="endTime" value={slot.end} />
 

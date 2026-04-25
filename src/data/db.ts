@@ -160,10 +160,14 @@ export async function getBlockedSlotsInRange(startDate: Date, endDate: Date) {
 }
 
 export async function getBookingsForDate(date: Date) {
-  const start = new Date(date);
-  start.setHours(0, 0, 0, 0);
+  const start = new Date(Date.UTC(
+    date.getUTCFullYear(),
+    date.getUTCMonth(),
+    date.getUTCDate(),
+    0, 0, 0, 0
+  ));
   const end = new Date(start);
-  end.setDate(end.getDate() + 1);
+  end.setUTCDate(end.getUTCDate() + 1);
 
   return prisma.bookings.findMany({
     where: {

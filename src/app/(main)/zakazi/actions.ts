@@ -29,9 +29,8 @@ export async function createBookingAction(formData: FormData) {
     redirect("/zakazi?error=invalid");
   }
 
-  const date = new Date(dateStr);
-  date.setHours(0, 0, 0, 0);
-
+const [year, month, day] = dateStr.split("-").map(Number);
+const date = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));
   // Provjeri konflikt još jednom (race condition zaštita)
   const conflict = await prisma.bookings.findFirst({
     where: {
