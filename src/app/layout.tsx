@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-playfair",
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -13,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#CC0000",
+  themeColor: "#0e0d0c",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -25,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sr" className={inter.variable}>
-      <body className="font-sans bg-white text-black antialiased">
+    <html lang="sr" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="font-sans bg-canvas text-ink antialiased">
         {children}
       </body>
     </html>

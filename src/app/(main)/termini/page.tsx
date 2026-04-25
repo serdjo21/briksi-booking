@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/../auth";
+import { getUserBookings } from "@/data/db";
+import { BookingTabs } from "@/components/BookingTabs";
+import { Calendar } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+
+export default async function TerminiPage() {
+  const session = await auth();
+
+  if (!session?.user) {
+    return <GuestEmptyState />;
+  }
+
+  const { upcoming, past, cancelled } = await getUserBookings(session.user.id);
+
+  // Serijalizujemo Decimal i Date
+  const serialize = (list: typeof upcoming) =>
+    list.map((b) => ({
+      id: b.id,
+      date: b.date.toISOString(),
+      startTime: b.startTime,
+      endTime: b.endTime,
+      status: b.status,
+      note: b.note,
+      services: {
+        name: b.services.name,
+        durationMinutes: b.services.durationMinutes,
+        price: b.services.price.toString(),
+      },
+    }));
+
+  return (
+    <div className="pb-8">
+      {/* Header */}
+      <div className="px-6 pt-12 mb-8">
+        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+          Tvoji termini
+        </h1>
+        <p className="text-sm text-ink-muted mt-3">
+          Pregled svih tvojih rezervacija.
+        </p>
+      </div>
+
+      {/* Tabs + bookings */}
+      <BookingTabs
+        upcoming={serialize(upcoming)}
+        past={serialize(past)}
+        cancelled={serialize(cancelled)}
+      />
+    </div>
+  );
+}
+
+function GuestEmptyState() {
+  return (
+    <div className="px-6 pt-12 pb-8">
+      <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        Tvoji termini
+      </h1>
+
+      <div className="mt-12 text-center">
+        <div className="inline-flex w-14 h-14 rounded-full bg-surface border border-line items-center justify-center mb-5">
+          <Calendar className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
+        </div>
+        <p className="text-ink font-semibold text-base">
+          Prijavi se da vidiš svoje rezervacije
+        </p>
+        <p className="text-sm text-ink-muted mt-2 max-w-xs mx-auto leading-relaxed">
+          Sve tvoje predstojeće i prošle rezervacije na jednom mestu.
+        </p>
+
+        <Link
+          href="/login"
+          className="inline-block mt-8 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
+        >
+          Prijavi se
+        </Link>
+
+        <Link
+          href="/zakazi"
+          className="block mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
+        >
+          Ili zakaži kao gost <span className="text-ink-muted">→</span>
+        </Link>
+      </div>
+    </div>
+  );
+}

@@ -6,8 +6,8 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white">
-      <main className="max-w-md mx-auto pb-24">
+    <div className="min-h-screen bg-canvas">
+      <main className="max-w-md mx-auto pb-28">
         {children}
       </main>
       <BottomNav />

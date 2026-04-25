@@ -8,7 +8,7 @@ import {
 } from "@/data/db";
 import { HomeSlider } from "@/components/HomeSlider";
 import { formatBookingDate, formatPrice } from "@/lib/format";
-import { Calendar, Star, ChevronRight } from "lucide-react";
+import { Calendar, Star, ChevronRight, ArrowRight } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -44,28 +44,25 @@ function GuestHome({ slides }: { slides: Slide[] }) {
       <HomeSlider slides={slides} />
 
       <div className="px-6 pt-8 pb-8">
-        <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-2">
-          Premium Barbershop · Zemun
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-black">
+        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
           Dobrodošao u Briksi.
         </h1>
-        <p className="text-sm text-neutral-500 mt-3 leading-relaxed">
+        <p className="text-sm text-ink-muted mt-4 leading-relaxed">
           Zakaži termin za nekoliko sekundi. Bez naloga, bez komplikacija.
         </p>
 
         <Link
           href="/zakazi"
-          className="block w-full bg-ferrari hover:bg-ferrari-dark text-white text-center py-4 mt-8 font-semibold uppercase tracking-wider text-sm transition-colors"
+          className="flex items-center justify-center gap-2 w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-8 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
         >
-          Zakaži termin
+          Zakaži termin <ArrowRight className="w-4 h-4" />
         </Link>
 
         <Link
           href="/login"
-          className="block text-center mt-4 text-xs uppercase tracking-wider text-neutral-500"
+          className="block text-center mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
         >
-          Već imaš nalog? Prijavi se
+          Već imaš nalog? <span className="text-ink-muted">Prijavi se</span>
         </Link>
       </div>
     </div>
@@ -91,11 +88,8 @@ function UserHome({
     <div className="pb-8">
       {/* Header */}
       <div className="px-6 pt-12">
-        <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-2">
-          Premium Barbershop · Zemun
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-black">
-          Dobrodošao, {firstName}.
+        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+          Zdravo, {firstName}.
         </h1>
       </div>
 
@@ -105,14 +99,14 @@ function UserHome({
       </div>
 
       {/* Stats */}
-      <div className="px-6 mt-6 grid grid-cols-2 gap-3">
+      <div className="px-6 mt-4 grid grid-cols-2 gap-3">
         <StatCard
-          icon={<Calendar className="w-4 h-4" />}
+          icon={<Calendar className="w-3.5 h-3.5" strokeWidth={1.8} />}
           value={stats.visits.toString()}
-          label={stats.visits === 1 ? "Poseta" : "Poseta"}
+          label="Poseta"
         />
         <StatCard
-          icon={<Star className="w-4 h-4" />}
+          icon={<Star className="w-3.5 h-3.5" strokeWidth={1.8} />}
           value={stats.avgRating ? stats.avgRating.toFixed(1) : "—"}
           label="Tvoja ocena"
         />
@@ -121,37 +115,37 @@ function UserHome({
       {/* Popularne usluge */}
       <div className="mt-10">
         <div className="px-6 flex items-end justify-between mb-4">
-          <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari">
+          <h2 className="text-xl font-bold tracking-tight text-ink">
             Popularno
-          </p>
+          </h2>
           <Link
             href="/cene"
-            className="text-[0.62rem] tracking-[0.2em] uppercase text-neutral-500 font-semibold"
+            className="text-[0.62rem] tracking-[0.2em] uppercase text-ink-dim font-semibold flex items-center gap-1"
           >
-            Vidi sve
+            Sve usluge <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
 
-        <div className="border-t border-neutral-200">
+        <div className="border-t border-line">
           {popular.map((service) => (
             <Link
               key={service.id}
               href="/zakazi"
-              className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 hover:bg-neutral-50 transition-colors"
+              className="flex items-center justify-between px-6 py-4 border-b border-line hover:bg-surface transition-colors"
             >
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-black truncate">
+                <p className="font-semibold text-ink truncate">
                   {service.name}
                 </p>
-                <p className="text-xs text-neutral-500 mt-0.5">
+                <p className="text-[0.65rem] uppercase tracking-[0.15em] text-ink-dim mt-1 font-semibold">
                   {service.durationMinutes} min
                 </p>
               </div>
               <div className="flex items-center gap-3 ml-4">
-                <span className="font-bold text-black tabular-nums">
+                <span className="font-bold text-ferrari tabular-nums">
                   {formatPrice(service.price)}
                 </span>
-                <ChevronRight className="w-4 h-4 text-neutral-400" />
+                <ChevronRight className="w-4 h-4 text-ink-dim" />
               </div>
             </Link>
           ))}
@@ -166,17 +160,30 @@ function NextBookingCard({ booking }: { booking: NextBooking }) {
     return (
       <Link
         href="/zakazi"
-        className="block bg-black text-white p-6 hover:bg-neutral-900 transition-colors"
+        className="block bg-surface border border-line rounded-2xl p-6 hover:border-line-bright transition-colors relative overflow-hidden"
       >
-        <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-3">
-          Sledeći termin
-        </p>
-        <p className="text-lg font-semibold mb-1">Nemaš zakazan termin.</p>
-        <p className="text-sm text-neutral-400 mb-4">
-          Rezerviši svoj sledeći dolazak za par sekundi.
-        </p>
-        <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ferrari">
-          Zakaži sad <ChevronRight className="w-4 h-4" />
+        <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full border border-line-bright/40" />
+        <div className="absolute -top-2 -right-2 w-24 h-24 rounded-full border border-ferrari/20" />
+
+        <div className="relative">
+          <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim mb-3">
+            Sledeći termin
+          </p>
+          <p className="text-xl font-bold tracking-tight text-ink mb-1 max-w-[220px] leading-tight">
+            Nemaš zakazan termin.
+          </p>
+          <p className="text-xs text-ink-muted leading-relaxed">
+            Rezerviši svoj sledeći dolazak.
+          </p>
+
+          <div className="flex items-center justify-between mt-6 pt-4 border-t border-line">
+            <span className="text-[0.62rem] uppercase tracking-[0.2em] text-ink font-semibold">
+              Zakaži sad
+            </span>
+            <div className="w-8 h-8 rounded-full bg-ferrari flex items-center justify-center">
+              <ArrowRight className="w-4 h-4 text-white" strokeWidth={2} />
+            </div>
+          </div>
         </div>
       </Link>
     );
@@ -184,23 +191,38 @@ function NextBookingCard({ booking }: { booking: NextBooking }) {
 
   return (
     <Link
-      href="/profil"
-      className="block bg-black text-white p-6 hover:bg-neutral-900 transition-colors"
+      href="/termini"
+      className="block bg-surface border border-line rounded-2xl p-6 hover:border-line-bright transition-colors relative overflow-hidden"
     >
-      <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-3">
-        Sledeći termin
-      </p>
-      <p className="text-xl font-bold mb-1">
-        {formatBookingDate(booking.date)} · {booking.startTime}
-      </p>
-      <p className="text-sm text-neutral-300">
-        {booking.services.name} · {booking.services.durationMinutes} min
-      </p>
-      {booking.status === "PENDING" && (
-        <div className="inline-block mt-4 px-2 py-1 bg-ferrari text-white text-[0.6rem] uppercase tracking-wider font-bold">
-          Čeka potvrdu
+      <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full border border-line-bright/40" />
+      <div className="absolute -top-2 -right-2 w-24 h-24 rounded-full border border-ferrari/20" />
+
+      <div className="relative">
+        <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim mb-3">
+          Sledeći termin
+        </p>
+        <p className="text-xl font-bold tracking-tight text-ink mb-1 leading-tight">
+          {formatBookingDate(booking.date)} u {booking.startTime}
+        </p>
+        <p className="text-xs text-ink-muted mt-2">
+          {booking.services.name} · {booking.services.durationMinutes} min
+        </p>
+
+        {booking.status === "PENDING" && (
+          <div className="inline-block mt-3 px-2 py-1 bg-ferrari text-white text-[0.55rem] uppercase tracking-[0.15em] font-bold rounded-full">
+            Čeka potvrdu
+          </div>
+        )}
+
+        <div className="flex items-center justify-between mt-6 pt-4 border-t border-line">
+          <span className="text-[0.62rem] uppercase tracking-[0.2em] text-ink font-semibold">
+            Vidi detalje
+          </span>
+          <div className="w-8 h-8 rounded-full bg-ferrari flex items-center justify-center">
+            <ArrowRight className="w-4 h-4 text-white" strokeWidth={2} />
+          </div>
         </div>
-      )}
+      </div>
     </Link>
   );
 }
@@ -215,14 +237,16 @@ function StatCard({
   label: string;
 }) {
   return (
-    <div className="border border-neutral-200 p-4">
-      <div className="flex items-center gap-2 text-neutral-500 mb-2">
+    <div className="bg-surface border border-line rounded-xl p-4">
+      <div className="flex items-center gap-1.5 text-ink-dim mb-2">
         {icon}
-        <span className="text-[0.6rem] tracking-[0.2em] uppercase font-semibold">
+        <span className="text-[0.55rem] tracking-[0.2em] uppercase font-semibold">
           {label}
         </span>
       </div>
-      <p className="text-2xl font-bold text-black tabular-nums">{value}</p>
+      <p className="text-3xl font-bold text-ink tabular-nums leading-none">
+        {value}
+      </p>
     </div>
   );
 }

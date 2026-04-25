@@ -9,7 +9,6 @@ export default async function CenePage() {
     getBestsellerServiceId(),
   ]);
 
-  // Serijalizujemo Decimal u string (Decimal ne može kroz Client Component boundary)
   const serialized = services.map((s) => ({
     ...s,
     price: s.price.toString(),
@@ -17,14 +16,11 @@ export default async function CenePage() {
 
   return (
     <div className="pb-8">
-      <div className="px-6 pt-12 mb-6">
-        <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-2">
+      <div className="px-6 pt-12 mb-8">
+        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
           Cenovnik
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-black">
-          Cene usluga
         </h1>
-        <p className="text-sm text-neutral-500 mt-2">
+        <p className="text-sm text-ink-muted mt-3">
           Sve cene izražene u dinarima.
         </p>
       </div>

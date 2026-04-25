@@ -9,7 +9,7 @@ type Service = {
   category: string;
   description: string;
   durationMinutes: number;
-  price: unknown; // Prisma Decimal
+  price: unknown;
 };
 
 export function PriceFilter({
@@ -34,7 +34,7 @@ export function PriceFilter({
   return (
     <div>
       {/* Filter pills */}
-      <div className="px-6 overflow-x-auto scrollbar-hide">
+      <div className="px-6 overflow-x-auto scrollbar-hide mb-6">
         <div className="flex gap-2 pb-2">
           {categories.map((cat) => {
             const active = cat === activeCategory;
@@ -42,10 +42,10 @@ export function PriceFilter({
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 whitespace-nowrap text-xs uppercase tracking-wider font-semibold transition-colors border ${
+                className={`px-4 py-2 whitespace-nowrap text-[0.65rem] uppercase tracking-[0.15em] font-semibold transition-colors rounded-full border ${
                   active
-                    ? "bg-black text-white border-black"
-                    : "bg-white text-neutral-600 border-neutral-200"
+                    ? "bg-ink text-canvas border-ink"
+                    : "bg-surface text-ink-muted border-line hover:border-line-bright"
                 }`}
               >
                 {cat}
@@ -56,9 +56,9 @@ export function PriceFilter({
       </div>
 
       {/* Services list */}
-      <div className="mt-6 border-t border-neutral-200">
+      <div className="border-t border-line">
         {filtered.length === 0 ? (
-          <div className="px-6 py-12 text-center text-sm text-neutral-500">
+          <div className="px-6 py-12 text-center text-sm text-ink-muted">
             Nema usluga u ovoj kategoriji.
           </div>
         ) : (
@@ -67,36 +67,36 @@ export function PriceFilter({
             return (
               <div
                 key={service.id}
-                className="flex items-start justify-between gap-4 px-6 py-5 border-b border-neutral-200"
+                className="flex items-start justify-between gap-4 px-6 py-5 border-b border-line"
               >
                 <div className="flex gap-4 flex-1 min-w-0">
-                  <span className="text-[0.7rem] font-bold text-neutral-400 tabular-nums mt-1">
+                  <span className="text-[0.7rem] font-bold text-ink-dim tabular-nums mt-1">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold text-black">
+                      <h3 className="font-semibold text-ink">
                         {service.name}
                       </h3>
                       {isBestseller && (
-                        <span className="text-[0.55rem] uppercase tracking-wider font-bold bg-ferrari text-white px-1.5 py-0.5">
+                        <span className="text-[0.55rem] uppercase tracking-[0.15em] font-bold bg-ferrari text-white px-2 py-0.5 rounded-full">
                           Bestseller
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+                    <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
                       {service.description}
                     </p>
-                    <p className="text-[0.65rem] uppercase tracking-wider text-neutral-400 mt-2 font-semibold">
+                    <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ink-dim mt-2 font-semibold">
                       {service.durationMinutes} min
                     </p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-bold text-black tabular-nums">
+                  <p className="font-bold text-ferrari tabular-nums">
                     {formatPrice(service.price as { toString(): string })}
                   </p>
-                  <p className="text-[0.6rem] uppercase tracking-wider text-neutral-400 font-semibold mt-0.5">
+                  <p className="text-[0.55rem] uppercase tracking-[0.15em] text-ink-dim font-semibold mt-0.5">
                     RSD
                   </p>
                 </div>
