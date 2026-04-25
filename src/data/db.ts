@@ -137,3 +137,42 @@ export async function getUserBookings(userId: string) {
 
   return { upcoming, past, cancelled };
 }
+
+export async function getActiveServices() {
+  return prisma.services.findMany({
+    where: { active: true },
+    orderBy: [{ category: "asc" }, { order: "asc" }],
+  });
+}
+
+export async function getWorkingHours() {
+  return prisma.working_hours.findMany({
+    orderBy: { dayOfWeek: "asc" },
+  });
+}
+
+export async function getBlockedSlotsInRange(startDate: Date, endDate: Date) {
+  return prisma.blocked_slots.findMany({
+    where: {
+      date: { gte: startDate, lte: endDate },
+    },
+  });
+}
+
+export async function getBookingsForDate(date: Date) {
+  const start = new Date(date);
+  start.setHours(0, 0, 0, 0);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+
+  return prisma.bookings.findMany({
+    where: {
+      date: { gte: start, lt: end },
+      status: { in: ["PENDING", "CONFIRMED"] },
+    },
+    select: {
+      startTime: true,
+      endTime: true,
+    },
+  });
+}

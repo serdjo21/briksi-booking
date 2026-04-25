@@ -1,15 +1,48 @@
-export default function ZakaziPage() {
+import { auth } from "@/../auth";
+import { getActiveServices, getWorkingHours } from "@/data/db";
+import { BookingFlow } from "@/components/BookingFlow";
+
+export const dynamic = "force-dynamic";
+
+export default async function ZakaziPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
+  const session = await auth();
+
+  const [services, workingHours] = await Promise.all([
+    getActiveServices(),
+    getWorkingHours(),
+  ]);
+
+  const serializedServices = services.map((s) => ({
+    id: s.id,
+    name: s.name,
+    category: s.category,
+    description: s.description,
+    durationMinutes: s.durationMinutes,
+    price: s.price.toString(),
+  }));
+
+  const closedDays = workingHours.filter((wh) => wh.isClosed).map((wh) => wh.dayOfWeek);
+
+  const userInfo = session?.user
+    ? {
+        firstName: session.user.firstName ?? "",
+        lastName: session.user.lastName ?? "",
+        email: session.user.email ?? "",
+        phone: session.user.phone ?? "",
+      }
+    : null;
+
   return (
-    <div className="px-6 pt-12 pb-8">
-      <p className="text-[0.62rem] tracking-[0.25em] uppercase text-ferrari mb-2">
-        Rezervacija
-      </p>
-      <h1 className="text-3xl font-bold tracking-tight text-black">
-        Zakaži termin
-      </h1>
-      <p className="text-sm text-neutral-500 mt-2">
-        Uskoro.
-      </p>
-    </div>
+    <BookingFlow
+      services={serializedServices}
+      closedDays={closedDays}
+      userInfo={userInfo}
+      error={params.error}
+    />
   );
 }
