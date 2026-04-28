@@ -15,8 +15,26 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Briksi Booking · Premium Barbershop",
-  description: "Zakaži termin u Briksi barbershopu, Zemun.",
+  title: "Briksi Barbershop | Zemun",
+  description:
+    "Berbernica u Zemunu. Šišanje, brijanje i sređivanje brade — bez žurbe, sa pažnjom prema svakom detalju. Rezervišite termin online.",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
