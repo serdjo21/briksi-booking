@@ -23,10 +23,10 @@ export default async function LoginPage({
       {/* Naslov */}
       <div className="mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Prijavi se
+          Prijava
         </h1>
         <p className="text-sm text-ink-muted mt-3">
-          Uloguj se i prati svoje rezervacije.
+          Pristupite svom nalogu i pratite rezervacije.
         </p>
       </div>
 
@@ -36,7 +36,7 @@ export default async function LoginPage({
             htmlFor="email"
             className="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-ink-dim mb-2"
           >
-            Email
+            Email adresa
           </label>
           <input
             type="email"
@@ -68,7 +68,7 @@ export default async function LoginPage({
         {params.error && (
           <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
             <p className="text-sm text-ferrari">
-              Pogrešan email ili lozinka.
+              Neispravna email adresa ili lozinka.
             </p>
           </div>
         )}
@@ -77,22 +77,22 @@ export default async function LoginPage({
           type="submit"
           className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full mt-2"
         >
-          Prijavi se
+          Prijavite se
         </button>
       </form>
 
       <div className="mt-8 text-center space-y-4">
         <p className="text-sm text-ink-muted">
-          Nemaš nalog?{" "}
+          Nemate nalog?{" "}
           <Link href="/register" className="text-ferrari font-semibold">
-            Registruj se
+            Registrujte se
           </Link>
         </p>
         <Link
           href="/"
           className="block text-[0.62rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
         >
-          ← Nazad na početnu
+          ← Povratak na početnu
         </Link>
       </div>
     </div>

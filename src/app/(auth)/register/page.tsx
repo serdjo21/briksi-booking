@@ -9,10 +9,10 @@ export default async function RegisterPage({
   const params = await searchParams;
 
   const errorMessages: Record<string, string> = {
-    exists: "Nalog sa ovim emailom već postoji.",
-    invalid: "Provjeri unesene podatke.",
-    consent: "Moraš prihvatiti uslove korišćenja.",
-    server: "Greška na serveru. Pokušaj ponovo.",
+    exists: "Nalog sa unetom email adresom već postoji.",
+    invalid: "Proverite unete podatke i pokušajte ponovo.",
+    consent: "Neophodno je prihvatanje uslova korišćenja.",
+    server: "Došlo je do greške na serveru. Molimo pokušajte ponovo.",
   };
 
   return (
@@ -30,10 +30,10 @@ export default async function RegisterPage({
       {/* Naslov */}
       <div className="mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Napravi nalog
+          Registracija
         </h1>
         <p className="text-sm text-ink-muted mt-3">
-          Prati svoje rezervacije i favorite.
+          Kreirajte nalog za pristup rezervacijama i sačuvanim stilovima.
         </p>
       </div>
 
@@ -78,7 +78,7 @@ export default async function RegisterPage({
             htmlFor="email"
             className="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-ink-dim mb-2"
           >
-            Email
+            Email adresa
           </label>
           <input
             type="email"
@@ -95,7 +95,7 @@ export default async function RegisterPage({
             htmlFor="phone"
             className="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-ink-dim mb-2"
           >
-            Telefon
+            Broj telefona
           </label>
           <input
             type="tel"
@@ -124,7 +124,7 @@ export default async function RegisterPage({
             autoComplete="new-password"
             className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
           />
-          <p className="text-xs text-ink-dim mt-2">Minimum 8 karaktera</p>
+          <p className="text-xs text-ink-dim mt-2">Najmanje 8 karaktera.</p>
         </div>
 
         <label className="flex items-start gap-3 pt-2 cursor-pointer">
@@ -135,14 +135,22 @@ export default async function RegisterPage({
             className="mt-1 accent-ferrari w-4 h-4 shrink-0"
           />
           <span className="text-xs text-ink-muted leading-relaxed">
-            Slažem se sa obradom ličnih podataka za potrebe rezervacije i komunikacije.
+            Saglasan sam sa obradom ličnih podataka u svrhu rezervacije i komunikacije, u skladu sa{" "}
+            <Link href="/profil/uslovi" className="text-ink underline">
+              Uslovima korišćenja
+            </Link>{" "}
+            i{" "}
+            <Link href="/profil/privatnost" className="text-ink underline">
+              Politikom privatnosti
+            </Link>
+            .
           </span>
         </label>
 
         {params.error && (
           <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
             <p className="text-sm text-ferrari">
-              {errorMessages[params.error] ?? "Greška."}
+              {errorMessages[params.error] ?? "Došlo je do greške."}
             </p>
           </div>
         )}
@@ -151,22 +159,22 @@ export default async function RegisterPage({
           type="submit"
           className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full mt-2"
         >
-          Napravi nalog
+          Kreirajte nalog
         </button>
       </form>
 
       <div className="mt-8 text-center space-y-4">
         <p className="text-sm text-ink-muted">
-          Već imaš nalog?{" "}
+          Već imate nalog?{" "}
           <Link href="/login" className="text-ferrari font-semibold">
-            Prijavi se
+            Prijavite se
           </Link>
         </p>
         <Link
           href="/"
           className="block text-[0.62rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
         >
-          ← Nazad na početnu
+          ← Povratak na početnu
         </Link>
       </div>
     </div>
