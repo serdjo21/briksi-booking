@@ -48,8 +48,12 @@ export function BookingFlow({
     end: string;
   } | null>(null);
 
+  // Podignuto u parent da preživi navigaciju između koraka
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+
   const errorMessages: Record<string, string> = {
-    invalid: "Provjeri podatke i pokušaj ponovo.",
+    invalid: "Proveri podatke i pokušaj ponovo.",
     conflict: "Termin je upravo zauzet. Izaberi drugi.",
     server: "Greška na serveru. Pokušaj ponovo.",
   };
@@ -124,7 +128,11 @@ export function BookingFlow({
           closedDays={closedDays}
           selectedDate={selectedDate}
           selectedSlot={selectedSlot}
+          slots={slots}
+          slotsLoading={slotsLoading}
           onDateChange={setSelectedDate}
+          onSlotsChange={setSlots}
+          onSlotsLoadingChange={setSlotsLoading}
           onSlotSelect={(slot) => {
             setSelectedSlot(slot);
             setStep(3);
@@ -199,9 +207,14 @@ function Step1({
                       {s.durationMinutes} min
                     </p>
                   </div>
-                  <p className="font-bold text-ferrari tabular-nums shrink-0">
-                    {formatPrice(s.price)} RSD
-                  </p>
+                  <div className="flex items-baseline gap-1.5 shrink-0">
+                    <p className="font-bold text-ink tabular-nums">
+                      {formatPrice(s.price)}
+                    </p>
+                    <p className="text-[0.6rem] uppercase tracking-[0.15em] text-ink-dim font-semibold">
+                      RSD
+                    </p>
+                  </div>
                 </button>
               );
             })}
@@ -219,7 +232,11 @@ function Step2({
   closedDays,
   selectedDate,
   selectedSlot,
+  slots,
+  slotsLoading,
   onDateChange,
+  onSlotsChange,
+  onSlotsLoadingChange,
   onSlotSelect,
   onBack,
 }: {
@@ -227,15 +244,16 @@ function Step2({
   closedDays: number[];
   selectedDate: Date | null;
   selectedSlot: { start: string; end: string } | null;
+  slots: Slot[];
+  slotsLoading: boolean;
   onDateChange: (d: Date) => void;
+  onSlotsChange: (s: Slot[]) => void;
+  onSlotsLoadingChange: (loading: boolean) => void;
   onSlotSelect: (s: { start: string; end: string }) => void;
   onBack: () => void;
 }) {
-  const [slots, setSlots] = useState<Slot[]>([]);
-  const [loading, setLoading] = useState(false);
-
   const fetchSlots = async (date: Date) => {
-    setLoading(true);
+    onSlotsLoadingChange(true);
     onDateChange(date);
     try {
       const dateStr = toDateString(date);
@@ -244,11 +262,11 @@ function Step2({
         { cache: "no-store" }
       );
       const data = await res.json();
-      setSlots(data.slots);
+      onSlotsChange(data.slots);
     } catch {
-      setSlots([]);
+      onSlotsChange([]);
     } finally {
-      setLoading(false);
+      onSlotsLoadingChange(false);
     }
   };
 
@@ -287,7 +305,7 @@ function Step2({
           <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold mb-3">
             Termini · {formatBookingDate(selectedDate)}
           </p>
-          {loading ? (
+          {slotsLoading ? (
             <p className="text-sm text-ink-muted py-8 text-center">
               Učitavam termine...
             </p>
@@ -375,7 +393,7 @@ function Step3({
             </p>
             <p className="text-sm text-ink-muted mt-2">
               {service.name} · {service.durationMinutes} min ·{" "}
-              <span className="text-ferrari font-semibold">
+              <span className="text-ink font-semibold">
                 {formatPrice(service.price)} RSD
               </span>
             </p>

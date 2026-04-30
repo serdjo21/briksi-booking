@@ -142,9 +142,14 @@ function UserHome({
                 </p>
               </div>
               <div className="flex items-center gap-3 ml-4">
-                <span className="font-bold text-ferrari tabular-nums">
-                  {formatPrice(service.price)}
-                </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-bold text-ink tabular-nums">
+                    {formatPrice(service.price)}
+                  </span>
+                  <span className="text-[0.6rem] uppercase tracking-[0.15em] text-ink-dim font-semibold">
+                    RSD
+                  </span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-ink-dim" />
               </div>
             </Link>

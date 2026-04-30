@@ -92,11 +92,11 @@ export function PriceFilter({
                     </p>
                   </div>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="font-bold text-ferrari tabular-nums">
+                <div className="text-right shrink-0 flex items-baseline gap-1.5">
+                  <p className="font-bold text-ink tabular-nums">
                     {formatPrice(service.price as { toString(): string })}
                   </p>
-                  <p className="text-[0.55rem] uppercase tracking-[0.15em] text-ink-dim font-semibold mt-0.5">
+                  <p className="text-[0.6rem] uppercase tracking-[0.15em] text-ink-dim font-semibold">
                     RSD
                   </p>
                 </div>

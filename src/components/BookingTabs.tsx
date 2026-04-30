@@ -157,9 +157,14 @@ function BookingCard({ booking }: { booking: Booking }) {
             {booking.services.durationMinutes} min
           </p>
         </div>
-        <p className="font-bold text-ferrari tabular-nums shrink-0 ml-3">
-          {formatPrice(booking.services.price)} RSD
-        </p>
+        <div className="flex items-baseline gap-1.5 shrink-0 ml-3">
+          <p className="font-bold text-ink tabular-nums">
+            {formatPrice(booking.services.price)}
+          </p>
+          <p className="text-[0.6rem] uppercase tracking-[0.15em] text-ink-dim font-semibold">
+            RSD
+          </p>
+        </div>
       </div>
 
       {/* Napomena */}
