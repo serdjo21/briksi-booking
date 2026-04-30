@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getBlockedSlotsInRange, getBookingsForDate } from "@/data/db";
+import { isBelgradeToday, getBelgradeMinutesNow } from "@/lib/timezone";
 
 const SLOT_INTERVAL_MIN = 15;
+const BOOKING_BUFFER_MIN = 60;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -35,22 +37,16 @@ export async function GET(request: Request) {
     SLOT_INTERVAL_MIN
   );
 
-  const now = new Date();
-  const isToday =
-    date.getUTCFullYear() === now.getFullYear() &&
-    date.getUTCMonth() === now.getMonth() &&
-    date.getUTCDate() === now.getDate();
+  const isToday = isBelgradeToday(date);
+  const nowMin = isToday ? getBelgradeMinutesNow() : 0;
 
   const slotsWithStatus = slots.map((slot) => {
     const slotStart = toMinutes(slot.start);
     const slotEnd = toMinutes(slot.end);
 
-    // Past time check (samo za današnji dan)
-    if (isToday) {
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      if (slotStart <= nowMin + 30) {
-        return { ...slot, available: false, reason: "past" as const };
-      }
+    // Past time check (samo za današnji dan, sa buffer-om od 60 min)
+    if (isToday && slotStart <= nowMin + BOOKING_BUFFER_MIN) {
+      return { ...slot, available: false, reason: "past" as const };
     }
 
     // Blocked slots (npr. pauza, godišnji odmor)

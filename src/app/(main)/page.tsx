@@ -45,24 +45,24 @@ function GuestHome({ slides }: { slides: Slide[] }) {
 
       <div className="px-6 pt-8 pb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Dobrodošao u Briksi.
+          Dobrodošli u Briksi.
         </h1>
         <p className="text-sm text-ink-muted mt-4 leading-relaxed">
-          Zakaži termin za nekoliko sekundi. Bez naloga, bez komplikacija.
+          Rezervišite termin u nekoliko sekundi.
         </p>
 
         <Link
           href="/zakazi"
           className="flex items-center justify-center gap-2 w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-8 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
         >
-          Zakaži termin <ArrowRight className="w-4 h-4" />
+          Zakažite termin <ArrowRight className="w-4 h-4" />
         </Link>
 
         <Link
           href="/login"
           className="block text-center mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
         >
-          Već imaš nalog? <span className="text-ink-muted">Prijavi se</span>
+          Već imate nalog? <span className="text-ink-muted">Prijavite se</span>
         </Link>
       </div>
     </div>
@@ -89,11 +89,11 @@ function UserHome({
       {/* Header */}
       <div className="px-6 pt-12">
         <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Zdravo, {firstName}.
+          Dobrodošli, {firstName}.
         </h1>
       </div>
 
-      {/* Sledeći termin */}
+      {/* Naredna rezervacija */}
       <div className="px-6 mt-8">
         <NextBookingCard booking={nextBooking} />
       </div>
@@ -108,7 +108,7 @@ function UserHome({
         <StatCard
           icon={<Star className="w-3.5 h-3.5" strokeWidth={1.8} />}
           value={stats.avgRating ? stats.avgRating.toFixed(1) : "—"}
-          label="Tvoja ocena"
+          label="Vaša ocena"
         />
       </div>
 
@@ -172,18 +172,18 @@ function NextBookingCard({ booking }: { booking: NextBooking }) {
 
         <div className="relative">
           <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim mb-3">
-            Sledeći termin
+            Naredna rezervacija
           </p>
           <p className="text-xl font-bold tracking-tight text-ink mb-1 max-w-[220px] leading-tight">
-            Nemaš zakazan termin.
+            Nemate zakazan termin.
           </p>
           <p className="text-xs text-ink-muted leading-relaxed">
-            Rezerviši svoj sledeći dolazak.
+            Rezervišite svoju narednu posetu.
           </p>
 
           <div className="flex items-center justify-between mt-6 pt-4 border-t border-line">
             <span className="text-[0.62rem] uppercase tracking-[0.2em] text-ink font-semibold">
-              Zakaži sad
+              Zakažite sada
             </span>
             <div className="w-8 h-8 rounded-full bg-ferrari flex items-center justify-center">
               <ArrowRight className="w-4 h-4 text-white" strokeWidth={2} />
@@ -204,7 +204,7 @@ function NextBookingCard({ booking }: { booking: NextBooking }) {
 
       <div className="relative">
         <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim mb-3">
-          Sledeći termin
+          Naredna rezervacija
         </p>
         <p className="text-xl font-bold tracking-tight text-ink mb-1 leading-tight">
           {formatBookingDate(booking.date)} u {booking.startTime}
@@ -221,7 +221,7 @@ function NextBookingCard({ booking }: { booking: NextBooking }) {
 
         <div className="flex items-center justify-between mt-6 pt-4 border-t border-line">
           <span className="text-[0.62rem] uppercase tracking-[0.2em] text-ink font-semibold">
-            Vidi detalje
+            Detalji rezervacije
           </span>
           <div className="w-8 h-8 rounded-full bg-ferrari flex items-center justify-center">
             <ArrowRight className="w-4 h-4 text-white" strokeWidth={2} />

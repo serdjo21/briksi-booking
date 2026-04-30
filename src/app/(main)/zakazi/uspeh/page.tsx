@@ -29,11 +29,11 @@ export default async function UspehPage({
       </div>
 
       <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-        Rezervacija primljena
+        Rezervacija je primljena
       </h1>
       <p className="text-sm text-ink-muted mt-4 leading-relaxed max-w-xs mx-auto">
-        Tvoja rezervacija je u sistemu. Ivan će je pregledati i potvrditi —
-        dobićeš email obaveštenje.
+        Vaša rezervacija je uspešno evidentirana. Potvrda će biti poslata na
+        Vašu email adresu nakon odobrenja.
       </p>
 
       {/* Detalji kartica */}
@@ -43,14 +43,14 @@ export default async function UspehPage({
 
         <div className="relative">
           <p className="text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim mb-3">
-            Detalji
+            Detalji rezervacije
           </p>
           <p className="text-xl font-bold text-ink leading-tight">
             {formatBookingDate(booking.date)} u {booking.startTime}
           </p>
           <p className="text-sm text-ink-muted mt-2">
             {booking.services.name} · {booking.services.durationMinutes} min ·{" "}
-            <span className="text-ferrari font-semibold">
+            <span className="text-ink font-semibold">
               {formatPrice(booking.services.price.toString())} RSD
             </span>
           </p>
@@ -61,7 +61,7 @@ export default async function UspehPage({
         href="/"
         className="block w-full bg-ferrari hover:bg-ferrari-dark text-white text-center py-4 mt-8 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
       >
-        Nazad na početnu
+        Povratak na početnu
       </Link>
     </div>
   );

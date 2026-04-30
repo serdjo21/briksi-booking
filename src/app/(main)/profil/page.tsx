@@ -54,8 +54,8 @@ export default async function ProfilPage() {
           Nalog
         </p>
         <div className="border-t border-line">
-          <ProfileMenuItem href="/profil/podaci" label="Moji podaci" />
-          <ProfileMenuItem href="/profil/stilovi" label="Moji stilovi" />
+          <ProfileMenuItem href="/profil/podaci" label="Lični podaci" />
+          <ProfileMenuItem href="/profil/stilovi" label="Sačuvani stilovi" />
           <ProfileMenuItem href="/profil/lozinka" label="Promena lozinke" />
         </div>
       </div>
@@ -98,7 +98,7 @@ export default async function ProfilPage() {
 
         <ProfileMenuItem
           href="/profil/obrisi"
-          label="Obriši nalog"
+          label="Brisanje naloga"
           icon={<Trash2 className="w-4 h-4" strokeWidth={1.8} />}
           danger
         />
@@ -121,24 +121,24 @@ function GuestProfile() {
           <UserIcon className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
         </div>
         <p className="text-ink font-semibold text-base">
-          Prijavi se za pristup profilu
+          Prijavite se za pristup profilu
         </p>
         <p className="text-sm text-ink-muted mt-2 max-w-xs mx-auto leading-relaxed">
-          Sve tvoje rezervacije, stilovi i podaci na jednom mestu.
+          Sve Vaše rezervacije, stilovi i podaci na jednom mestu.
         </p>
 
         <Link
           href="/login"
           className="inline-block mt-8 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
         >
-          Prijavi se
+          Prijavite se
         </Link>
 
         <Link
           href="/register"
           className="block mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-ink-dim font-semibold"
         >
-          Nemaš nalog? <span className="text-ink-muted">Registruj se</span>
+          Nemate nalog? <span className="text-ink-muted">Registrujte se</span>
         </Link>
       </div>
 

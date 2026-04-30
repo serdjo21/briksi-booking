@@ -63,7 +63,7 @@ export function HomeSlider({ slides }: { slides: Slide[] }) {
       {/* Eyebrow gore levo */}
       <div className="absolute top-6 left-6 z-10">
         <p className="text-[0.55rem] tracking-[0.3em] uppercase text-white/70 font-semibold">
-          Premium · Zemun
+          Barbershop · Zemun
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export function HomeSlider({ slides }: { slides: Slide[] }) {
           <span className="text-ferrari">pamtiš</span>.
         </h1>
         <p className="text-sm text-white/70 mt-3 max-w-[260px]">
-          Klasika i moderna škola brijanja u Zemunu.
+          Ubedljivo za dlaku bolji!
         </p>
       </div>
 

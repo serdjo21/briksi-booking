@@ -24,9 +24,9 @@ type Booking = {
 type TabKey = "upcoming" | "past" | "cancelled";
 
 const TAB_LABELS: Record<TabKey, string> = {
-  upcoming: "Predstoji",
-  past: "Prošli",
-  cancelled: "Otkazani",
+  upcoming: "Predstojeće",
+  past: "Prošle",
+  cancelled: "Otkazane",
 };
 
 const TAB_ORDER: TabKey[] = ["upcoming", "past", "cancelled"];
@@ -180,18 +180,18 @@ function BookingCard({ booking }: { booking: Booking }) {
 function EmptyState({ tab }: { tab: TabKey }) {
   const messages: Record<TabKey, { title: string; sub: string; cta: boolean }> = {
     upcoming: {
-      title: "Nemaš predstojeće termine.",
-      sub: "Zakaži svoj sledeći dolazak.",
+      title: "Nemate predstojećih rezervacija",
+      sub: "Rezervišite svoju narednu posetu jednim klikom.",
       cta: true,
     },
     past: {
-      title: "Još nema prošlih termina.",
-      sub: "Tvoje završene posete će se pojaviti ovde.",
+      title: "Nemate prošlih rezervacija",
+      sub: "Vaše završene posete biće prikazane ovde.",
       cta: false,
     },
     cancelled: {
-      title: "Nema otkazanih termina.",
-      sub: "Otkazane rezervacije će biti prikazane ovde.",
+      title: "Nemate otkazanih rezervacija",
+      sub: "Otkazane rezervacije biće prikazane ovde.",
       cta: false,
     },
   };
@@ -210,7 +210,7 @@ function EmptyState({ tab }: { tab: TabKey }) {
           href="/zakazi"
           className="inline-block mt-6 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
         >
-          Zakaži sad
+          Zakažite termin
         </Link>
       ) : null}
     </div>

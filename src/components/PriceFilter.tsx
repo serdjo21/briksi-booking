@@ -59,7 +59,7 @@ export function PriceFilter({
       <div className="border-t border-line">
         {filtered.length === 0 ? (
           <div className="px-6 py-12 text-center text-sm text-ink-muted">
-            Nema usluga u ovoj kategoriji.
+            U ovoj kategoriji trenutno nema dostupnih usluga.
           </div>
         ) : (
           filtered.map((service, idx) => {
@@ -80,7 +80,7 @@ export function PriceFilter({
                       </h3>
                       {isBestseller && (
                         <span className="text-[0.55rem] uppercase tracking-[0.15em] font-bold bg-ferrari text-white px-2 py-0.5 rounded-full">
-                          Bestseller
+                          Najprodavanije
                         </span>
                       )}
                     </div>

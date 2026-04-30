@@ -21,7 +21,7 @@ export default async function CenePage() {
           Cenovnik
         </h1>
         <p className="text-sm text-ink-muted mt-3">
-          Sve cene izražene u dinarima.
+          Sve cene su izražene u dinarima.
         </p>
       </div>
 

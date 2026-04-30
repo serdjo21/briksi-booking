@@ -53,9 +53,9 @@ export function BookingFlow({
   const [slotsLoading, setSlotsLoading] = useState(false);
 
   const errorMessages: Record<string, string> = {
-    invalid: "Proveri podatke i pokušaj ponovo.",
-    conflict: "Termin je upravo zauzet. Izaberi drugi.",
-    server: "Greška na serveru. Pokušaj ponovo.",
+    invalid: "Proverite unete podatke i pokušajte ponovo.",
+    conflict: "Izabrani termin je u međuvremenu rezervisan. Molimo izaberite drugi.",
+    server: "Došlo je do greške na serveru. Molimo pokušajte ponovo.",
   };
 
   return (
@@ -63,7 +63,7 @@ export function BookingFlow({
       {/* Header */}
       <div className="px-6 pt-12 mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Zakaži termin
+          Zakazivanje termina
         </h1>
       </div>
 
@@ -103,7 +103,7 @@ export function BookingFlow({
         <div className="px-6 mb-4">
           <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
             <p className="text-sm text-ferrari">
-              {errorMessages[error] ?? "Greška."}
+              {errorMessages[error] ?? "Došlo je do greške."}
             </p>
           </div>
         </div>
@@ -180,7 +180,7 @@ function Step1({
     <div>
       <div className="px-6 mb-4">
         <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold">
-          Korak 1 · Izaberi uslugu
+          Korak 1 · Izbor usluge
         </p>
       </div>
       {grouped.map(([category, list]) => (
@@ -303,19 +303,19 @@ function Step2({
       {selectedDate && (
         <div className="px-6 mt-8">
           <p className="text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold mb-3">
-            Termini · {formatBookingDate(selectedDate)}
+            Dostupni termini · {formatBookingDate(selectedDate)}
           </p>
           {slotsLoading ? (
             <p className="text-sm text-ink-muted py-8 text-center">
-              Učitavam termine...
+              Učitavanje termina...
             </p>
           ) : slots.length === 0 ? (
             <p className="text-sm text-ink-muted py-8 text-center">
-              Salon je zatvoren ovog dana.
+              Salon je zatvoren izabranog dana.
             </p>
           ) : allUnavailable ? (
             <p className="text-sm text-ink-muted py-8 text-center">
-              Svi termini su zauzeti za ovaj dan.
+              Nema slobodnih termina za izabrani datum.
             </p>
           ) : (
             <div className="grid grid-cols-3 gap-2">
@@ -386,7 +386,7 @@ function Step3({
 
           <div className="relative">
             <p className="text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim mb-3">
-              Tvoja rezervacija
+              Pregled rezervacije
             </p>
             <p className="text-xl font-bold text-ink leading-tight">
               {formatBookingDate(date)} u {slot.start}
@@ -425,14 +425,14 @@ function Step3({
 
         <Input
           name="email"
-          label="Email"
+          label="Email adresa"
           type="email"
           defaultValue={userInfo?.email}
           required
         />
         <Input
           name="phone"
-          label="Telefon"
+          label="Broj telefona"
           type="tel"
           defaultValue={userInfo?.phone}
           required
@@ -445,7 +445,7 @@ function Step3({
           <textarea
             name="note"
             rows={3}
-            placeholder="Specifični zahtevi, alergije, itd."
+            placeholder="Posebni zahtevi, alergije i slično."
             className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors resize-none"
           />
         </div>
@@ -454,11 +454,11 @@ function Step3({
           type="submit"
           className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-2 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full flex items-center justify-center gap-2"
         >
-          Potvrdi rezervaciju <ChevronRight className="w-4 h-4" />
+          Potvrdite rezervaciju <ChevronRight className="w-4 h-4" />
         </button>
 
         <p className="text-xs text-ink-dim text-center pt-2">
-          Dobićeš potvrdu na email kada Ivan odobri termin.
+          Potvrda rezervacije biće poslata na Vašu email adresu nakon odobrenja.
         </p>
       </form>
     </div>
