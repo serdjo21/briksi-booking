@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { 
+  LayoutDashboard, 
+  Calendar, 
+  Scissors, 
+  Clock, 
+  Image as ImageIcon, 
+  Star, 
+  Images,
+  ExternalLink,
+  LogOut,
+  CalendarOff,
+} from "lucide-react";
+import { signOut } from "next-auth/react";
+
+const navItems = [
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/rezervacije", label: "Rezervacije", icon: Calendar },
+  { href: "/admin/usluge", label: "Usluge", icon: Scissors },
+  { href: "/admin/radno-vrijeme", label: "Radno vreme", icon: Clock },
+{ href: "/admin/blokirana-vremena", label: "Blokirana vremena", icon: CalendarOff },
+  { href: "/admin/galerija", label: "Galerija", icon: ImageIcon },
+  { href: "/admin/home-slajdovi", label: "Home slajdovi", icon: Images },
+  { href: "/admin/recenzije", label: "Recenzije", icon: Star },
+];
+
+export function AdminSidebar() {
+  const pathname = usePathname();
+  
+  return (
+    <aside className="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 bg-neutral-950 border-r border-neutral-800">
+      
+      {/* Logo */}
+      <div className="px-6 py-7 border-b border-neutral-800">
+        <Link href="/admin" className="block">
+          <div className="text-lg font-bold tracking-[0.35em] text-white">
+            BRIKSI
+          </div>
+          <div className="text-[0.6rem] tracking-[0.3em] text-neutral-500 mt-1">
+            ADMIN PANEL
+          </div>
+        </Link>
+      </div>
+      
+      {/* Nav */}
+      <nav className="flex-1 px-3 py-6 overflow-y-auto">
+        {navItems.map((item) => {
+          const isActive = pathname === item.href || 
+                          (item.href !== "/admin" && pathname.startsWith(item.href));
+          const Icon = item.icon;
+          
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`
+                flex items-center gap-3 px-3 py-2.5 mb-1 rounded-lg 
+                text-sm font-medium transition-all duration-150 relative
+                ${isActive 
+                  ? "bg-neutral-900 text-white" 
+                  : "text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200"
+                }
+              `}
+            >
+              {isActive && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#CC0000] rounded-r" />
+              )}
+              <Icon size={18} strokeWidth={1.75} />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+      
+      {/* Bottom actions */}
+      <div className="px-3 py-4 border-t border-neutral-800 space-y-1">
+        <Link
+          href="/"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm 
+                     text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200 
+                     transition-all duration-150"
+        >
+          <ExternalLink size={18} strokeWidth={1.75} />
+          <span>Nazad na sajt</span>
+        </Link>
+        
+        <button
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm 
+                     text-neutral-400 hover:bg-red-950/30 hover:text-red-400 
+                     transition-all duration-150"
+        >
+          <LogOut size={18} strokeWidth={1.75} />
+          <span>Odjavi se</span>
+        </button>
+      </div>
+      
+    </aside>
+  );
+}
