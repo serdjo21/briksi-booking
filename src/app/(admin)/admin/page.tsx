@@ -45,7 +45,7 @@ export default async function AdminDashboardPage() {
           value={String(stats.today.count)}
           sub={
             stats.today.count === 0 
-              ? "nema rezervacija"
+              ? "nema novih rezervacija"
               : stats.today.first && stats.today.last
                 ? `${stats.today.first} – ${stats.today.last}`
                 : `${stats.today.count} ${stats.today.count === 1 ? "rezervacija" : "rezervacija"}`
