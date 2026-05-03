@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "tpqdkowcssrtgnwcharg.supabase.co",
+        pathname: "/storage/v1/object/**",
       },
     ],
   },

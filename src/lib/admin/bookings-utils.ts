@@ -52,3 +52,13 @@ export const STATUS_COLORS: Record<BookingStatus, { bg: string; text: string; bo
   CANCELLED: { bg: "bg-red-50",     text: "text-red-700",     border: "border-red-200" },
   COMPLETED: { bg: "bg-blue-50",    text: "text-blue-700",    border: "border-blue-200" },
 };
+
+export function formatDuration(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  
+  if (mins === 0) return `${hours}h`;
+  return `${hours}h ${mins}min`;
+}

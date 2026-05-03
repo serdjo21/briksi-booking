@@ -68,7 +68,7 @@ const date = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));
         phone,
         email,
         note,
-        status: "PENDING",
+        status: "CONFIRMED",
         updatedAt: new Date(),
       },
     });
