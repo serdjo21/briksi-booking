@@ -52,14 +52,13 @@ export default async function ObrisiNalogPage() {
               </li>
               <li>Vaše recenzije biće obrisane.</li>
               <li>
-                Predstojeće rezervacije ostaju aktivne — molimo Vas da ih{" "}
+                Predstojeće rezervacije ostaju aktivne, molimo Vas da ih{" "}
                 <Link
                   href="/profil/rezervacije"
                   className="text-ferrari font-semibold hover:underline"
                 >
                   prvo otkažete
                 </Link>{" "}
-                ako ne želite da dođete.
               </li>
             </ul>
           </div>
