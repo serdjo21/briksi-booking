@@ -54,9 +54,12 @@ export default async function ProfilPage() {
           Nalog
         </p>
         <div className="border-t border-line">
+          <div className="border-t border-line">
+          <ProfileMenuItem href="/profil/rezervacije" label="Moje rezervacije" />
           <ProfileMenuItem href="/profil/podaci" label="Lični podaci" />
           <ProfileMenuItem href="/profil/stilovi" label="Sačuvani stilovi" />
-          <ProfileMenuItem href="/profil/lozinka" label="Promena lozinke" />
+         <ProfileMenuItem href="/profil/lozinka" label="Promena lozinke" />
+    </div>
         </div>
       </div>
 

@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { formatBookingDate, formatPrice, toDateString } from "@/lib/format";
 import { createBookingAction } from "@/app/(main)/zakazi/actions";
 import { BookingCalendar } from "@/components/BookingCalendar";
+import { useFormStatus } from "react-dom";
 
 type Service = {
   id: string;
@@ -57,6 +58,8 @@ export function BookingFlow({
     conflict: "Izabrani termin je u međuvremenu rezervisan. Molimo izaberite drugi.",
     server: "Došlo je do greške na serveru. Molimo pokušajte ponovo.",
   };
+
+  
 
   return (
     <div className="pb-8">
@@ -450,12 +453,7 @@ function Step3({
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-2 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full flex items-center justify-center gap-2"
-        >
-          Potvrdite rezervaciju <ChevronRight className="w-4 h-4" />
-        </button>
+        <SubmitButton />
 
         <p className="text-xs text-ink-dim text-center pt-2">
           Potvrda rezervacije biće poslata na Vašu email adresu nakon odobrenja.
@@ -495,5 +493,28 @@ function Input({
         className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
       />
     </div>
+  );
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-2 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-ferrari"
+    >
+      {pending ? (
+        <>
+          <span className="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+          Zakazivanje...
+        </>
+      ) : (
+        <>
+          Potvrdite rezervaciju <ChevronRight className="w-4 h-4" />
+        </>
+      )}
+    </button>
   );
 }
