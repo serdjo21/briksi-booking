@@ -43,3 +43,15 @@ export function toDateString(date: Date): string {
   const d = String(date.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
+
+/**
+ * Format za email-ove: "sreda, 6. maj 2026."
+ * (sa godinom, jer se email čuva i kasnije čita)
+ */
+export function formatBookingDateLong(date: Date) {
+  const day = DAYS_SR[date.getDay()];
+  const dayNum = date.getDate();
+  const month = MONTHS_SR[date.getMonth()];
+  const year = date.getFullYear();
+  return `${day}, ${dayNum}. ${month} ${year}.`;
+}

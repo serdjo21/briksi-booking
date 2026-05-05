@@ -5,6 +5,8 @@ import { signIn } from "@/../auth";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { randomUUID } from "crypto";
+import { sendEmail } from "@/lib/email";
+import { WelcomeEmail } from "@/emails/WelcomeEmail";
 
 export async function registerAction(formData: FormData) {
   const firstName = (formData.get("firstName") as string)?.trim();
@@ -50,6 +52,15 @@ export async function registerAction(formData: FormData) {
   } catch {
     redirect("/register?error=server");
   }
+
+  // Welcome email — fire and forget (ne čekamo, ne pucamo ako padne)
+  sendEmail({
+    to: email,
+    subject: "Dobrodošli u Briksi",
+    react: WelcomeEmail({ firstName }),
+  }).catch((err) => {
+    console.error("Welcome email failed:", err);
+  });
 
   await signIn("credentials", {
     email,
