@@ -24,7 +24,7 @@ export default async function GalerijaPage() {
         >
           <ChevronLeft className="w-4 h-4" /> Profil
         </Link>
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Galerija
         </h1>
         <p className="text-sm text-ink-muted mt-3">
@@ -44,7 +44,7 @@ export default async function GalerijaPage() {
           {images.map((img) => (
             <div
               key={img.id}
-              className="relative aspect-square overflow-hidden rounded-xl bg-surface"
+              className="relative aspect-square overflow-hidden bg-surface"
             >
               <Image
                 src={img.imageUrl}

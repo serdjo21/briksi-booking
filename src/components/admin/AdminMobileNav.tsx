@@ -43,7 +43,7 @@ export function AdminMobileNav() {
                          border-b border-neutral-800 z-40 flex items-center 
                          justify-between px-4">
         <div>
-          <div className="text-sm font-bold tracking-[0.3em] text-white">BRIKSI</div>
+          <div className="font-display text-2xl font-normal leading-none text-white">Briksi</div>
           <div className="text-[0.55rem] tracking-[0.3em] text-neutral-500">ADMIN</div>
         </div>
         <button 
@@ -73,7 +73,7 @@ export function AdminMobileNav() {
         
         <div className="px-6 py-5 border-b border-neutral-800 flex items-center justify-between">
           <div>
-            <div className="text-lg font-bold tracking-[0.35em] text-white">BRIKSI</div>
+            <div className="font-display text-3xl font-normal leading-none text-white">Briksi</div>
             <div className="text-[0.6rem] tracking-[0.3em] text-neutral-500 mt-1">ADMIN</div>
           </div>
           <button onClick={() => setIsOpen(false)} className="text-neutral-400 p-1">
@@ -101,7 +101,7 @@ export function AdminMobileNav() {
                 `}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#CC0000] rounded-r" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-white rounded-r" />
                 )}
                 <Icon size={18} strokeWidth={1.75} />
                 <span>{item.label}</span>
@@ -123,7 +123,7 @@ export function AdminMobileNav() {
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
             className="w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm 
-                       text-neutral-400 hover:bg-red-950/30 hover:text-red-400"
+                       text-neutral-400 hover:bg-neutral-900 hover:text-white"
           >
             <LogOut size={18} strokeWidth={1.75} />
             <span>Odjavi se</span>

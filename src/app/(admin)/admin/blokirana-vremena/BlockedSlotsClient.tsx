@@ -44,7 +44,7 @@ export function BlockedSlotsClient({ initialBlocks }: Props) {
       if (result.error) {
         setError(result.error);
       } else {
-        setSuccess("Vrijeme je uspešno blokirano");
+        setSuccess("Vreme je uspešno blokirano");
         setDate("");
         setReason("");
       }
@@ -203,7 +203,7 @@ export function BlockedSlotsClient({ initialBlocks }: Props) {
           <button
             onClick={handleSingleSubmit}
             disabled={isPending}
-            className="flex items-center gap-2 px-4 py-2 bg-[#CC0000] hover:bg-[#AA0000] 
+            className="flex items-center gap-2 px-4 py-2 bg-neutral-900 hover:bg-neutral-700 
                        disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
           >
             {isPending ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
@@ -266,7 +266,7 @@ export function BlockedSlotsClient({ initialBlocks }: Props) {
           <button
             onClick={handleRangeSubmit}
             disabled={isPending}
-            className="flex items-center gap-2 px-4 py-2 bg-[#CC0000] hover:bg-[#AA0000] 
+            className="flex items-center gap-2 px-4 py-2 bg-neutral-900 hover:bg-neutral-700 
                        disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
           >
             {isPending ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
@@ -349,7 +349,7 @@ function BlockRow({
         </div>
         <div className="text-sm text-neutral-600">
           {isFullDay 
-            ? "Cijeli dan blokiran"
+            ? "Ceo dan blokiran"
             : `${block.startTime} – ${block.endTime}`
           }
           {block.reason && (

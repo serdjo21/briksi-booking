@@ -35,8 +35,8 @@ export default async function TerminiPage() {
     <div className="pb-8">
       {/* Header */}
       <div className="px-6 pt-12 mb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-          Vaše rezervacije
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
+          Vaši termini
         </h1>
         <p className="text-sm text-ink-muted mt-3">
           Pregled svih predstojećih, prošlih i otkazanih termina.
@@ -56,12 +56,12 @@ export default async function TerminiPage() {
 function GuestEmptyState() {
   return (
     <div className="px-6 pt-12 pb-8">
-      <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
-        Vaše rezervacije
+      <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
+        Vaši termini
       </h1>
 
       <div className="mt-12 text-center">
-        <div className="inline-flex w-14 h-14 rounded-full bg-surface border border-line items-center justify-center mb-5">
+        <div className="inline-flex w-14 h-14 bg-surface border border-line items-center justify-center mb-5">
           <Calendar className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
         </div>
         <p className="text-ink font-semibold text-base">
@@ -73,7 +73,7 @@ function GuestEmptyState() {
 
         <Link
           href="/login"
-          className="inline-block mt-8 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
+          className="inline-block mt-8 bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors"
         >
           Prijavite se
         </Link>

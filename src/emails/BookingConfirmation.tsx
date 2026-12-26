@@ -65,7 +65,7 @@ export function BookingConfirmation({
           </Section>
 
           <Section style={ctaWrap}>
-            <Button style={ctaPrimary} href="https://booking.briksi.rs/profil/rezervacije">
+            <Button style={ctaPrimary} href="https://booking.briksi.rs/termini">
               Otvori u aplikaciji
             </Button>
             <Text style={ctaHint}>
@@ -83,7 +83,7 @@ export function BookingConfirmation({
           <Section style={locationWrap}>
             <Text style={locLabel}>LOKACIJA</Text>
             <Text style={locName}>Briksi Barbershop</Text>
-            <Text style={locAddr}>Backa 25, Zemun · 11080 Beograd</Text>
+            <Text style={locAddr}>Bačka 25, Zemun · 11080 Beograd</Text>
             <a href="https://www.google.com/maps/dir/?api=1&destination=Backa+25,+Zemun,+Beograd" style={locLink}>
               Pokaži putokaz →
             </a>
@@ -93,7 +93,7 @@ export function BookingConfirmation({
 
           <Section style={footer}>
             <Text style={footerStrong}>Briksi Barbershop</Text>
-            <Text style={footerLine}>Backa 25, Zemun · 11080 Beograd</Text>
+            <Text style={footerLine}>Bačka 25, Zemun · 11080 Beograd</Text>
             <Text style={footerLine}>
               Pitanja?{" "}
               <a href="mailto:office@briksi.rs" style={footerLink}>office@briksi.rs</a>
@@ -135,7 +135,7 @@ function Row({
               ...rowValue,
               fontSize: highlight ? "20px" : "15px",
               fontWeight: highlight || bold ? 700 : 500,
-              color: highlight ? "#CC0000" : "#0a0a0a",
+              color: highlight ? "#0a0a0a" : "#0a0a0a",
             }}>
               {value}
             </Text>
@@ -164,16 +164,16 @@ const rowValue: React.CSSProperties = { color: "#0a0a0a", margin: 0, lineHeight:
 const ctaWrap: React.CSSProperties = { textAlign: "center", padding: "8px 0 24px 0" };
 const ctaPrimary: React.CSSProperties = { backgroundColor: "#0a0a0a", color: "#ffffff", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", padding: "14px 36px", borderRadius: "0px", textDecoration: "none", display: "inline-block" };
 const ctaHint: React.CSSProperties = { color: "#999999", fontSize: "11px", lineHeight: 1.5, margin: "12px 0 0 0" };
-const warningBox: React.CSSProperties = { backgroundColor: "#fdf2f2", border: "1px solid #f5d4d4", padding: "16px 20px", margin: "0 0 24px 0" };
-const warningTitle: React.CSSProperties = { color: "#CC0000", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 6px 0" };
+const warningBox: React.CSSProperties = { backgroundColor: "#fafafa", border: "1px solid #eeeeee", padding: "16px 20px", margin: "0 0 24px 0" };
+const warningTitle: React.CSSProperties = { color: "#0a0a0a", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 6px 0" };
 const warningText: React.CSSProperties = { color: "#666666", fontSize: "13px", lineHeight: 1.6, margin: 0 };
 const locationWrap: React.CSSProperties = { textAlign: "center", padding: "16px 0" };
 const locLabel: React.CSSProperties = { color: "#999999", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 8px 0" };
 const locName: React.CSSProperties = { color: "#0a0a0a", fontSize: "15px", fontWeight: 700, margin: "0 0 4px 0" };
 const locAddr: React.CSSProperties = { color: "#666666", fontSize: "13px", margin: "0 0 12px 0" };
-const locLink: React.CSSProperties = { color: "#CC0000", fontSize: "12px", fontWeight: 600, textDecoration: "none", letterSpacing: "0.05em" };
+const locLink: React.CSSProperties = { color: "#0a0a0a", fontSize: "12px", fontWeight: 600, textDecoration: "underline", letterSpacing: "0.05em" };
 const footer: React.CSSProperties = { textAlign: "center", padding: 0 };
 const footerStrong: React.CSSProperties = { color: "#0a0a0a", fontSize: "12px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 8px 0" };
 const footerLine: React.CSSProperties = { color: "#888888", fontSize: "12px", lineHeight: 1.6, margin: "4px 0" };
-const footerLink: React.CSSProperties = { color: "#CC0000", textDecoration: "none", fontWeight: 600 };
+const footerLink: React.CSSProperties = { color: "#0a0a0a", textDecoration: "underline", fontWeight: 600 };
 const footerSmall: React.CSSProperties = { color: "#bbbbbb", fontSize: "10px", marginTop: "16px", letterSpacing: "0.05em" };

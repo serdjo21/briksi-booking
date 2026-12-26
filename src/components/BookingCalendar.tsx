@@ -136,7 +136,7 @@ export function BookingCalendar({
         <button
           onClick={goPrev}
           disabled={!canGoBack}
-          className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+          className={`w-9 h-9 border flex items-center justify-center transition-colors ${
             canGoBack
               ? "border-line text-ink hover:border-line-bright"
               : "border-line text-ink-dim/40 cursor-not-allowed"
@@ -152,7 +152,7 @@ export function BookingCalendar({
         <button
           onClick={goNext}
           disabled={!canGoForward}
-          className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+          className={`w-9 h-9 border flex items-center justify-center transition-colors ${
             canGoForward
               ? "border-line text-ink hover:border-line-bright"
               : "border-line text-ink-dim/40 cursor-not-allowed"
@@ -195,9 +195,9 @@ export function BookingCalendar({
                 key={i}
                 onClick={() => selectable && onSelect(date)}
                 disabled={!selectable}
-                className={`aspect-square flex items-center justify-center text-sm tabular-nums rounded-full transition-colors ${
+                className={`aspect-square flex items-center justify-center text-sm tabular-nums transition-colors ${
                   isSelected
-                    ? "bg-ferrari text-white font-bold"
+                    ? "bg-ink text-canvas font-bold"
                     : !inMonth
                     ? "text-ink-dim/30 cursor-not-allowed"
                     : !selectable

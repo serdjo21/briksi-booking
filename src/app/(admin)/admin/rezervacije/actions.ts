@@ -73,7 +73,7 @@ export async function updateBookingStatus(
     return { success: true };
   } catch (error) {
     console.error("Greška pri promjeni statusa:", error);
-    return { error: "Nije moguće promijeniti status" };
+    return { error: "Nije moguće promeniti status" };
   }
 }
 

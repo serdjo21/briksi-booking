@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Calendar } from "lucide-react";
 import { formatBookingDate, formatPrice } from "@/lib/format";
+import { CancelBookingButton } from "@/components/CancelBookingButton";
 
 type BookingStatus = "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
 
@@ -51,7 +52,7 @@ const STATUS_CONFIG: Record<BookingStatus, StatusConfig> = {
   },
   CANCELLED: {
     label: "Otkazano",
-    badgeClass: "bg-ferrari/15 text-ferrari border border-ferrari/30",
+    badgeClass: "bg-danger/15 text-danger border border-danger/30",
   },
 };
 
@@ -84,7 +85,7 @@ export function BookingTabs({
     <div>
       {/* Pill segmented control */}
       <div className="px-6 mb-6">
-        <div className="bg-surface border border-line rounded-full p-1 flex">
+        <div className="bg-surface border border-line p-1 flex">
           {TAB_ORDER.map((key) => {
             const isActive = key === active;
             return (
@@ -92,7 +93,7 @@ export function BookingTabs({
                 key={key}
                 type="button"
                 onClick={() => setActive(key)}
-                className={`flex-1 py-2 text-[0.6rem] tracking-[0.2em] uppercase font-semibold transition-all rounded-full ${
+                className={`flex-1 py-2 text-[0.6rem] tracking-[0.1em] uppercase font-semibold transition-all ${
                   isActive
                     ? "bg-ink text-canvas"
                     : "text-ink-dim hover:text-ink-muted"
@@ -116,7 +117,7 @@ export function BookingTabs({
       ) : (
         <div className="px-6 space-y-3">
           {current.map((b) => (
-            <BookingCard key={b.id} booking={b} />
+            <BookingCard key={b.id} booking={b} canCancel={active === "upcoming"} />
           ))}
         </div>
       )}
@@ -124,16 +125,22 @@ export function BookingTabs({
   );
 }
 
-function BookingCard({ booking }: { booking: Booking }) {
+function BookingCard({
+  booking,
+  canCancel,
+}: {
+  booking: Booking;
+  canCancel: boolean;
+}) {
   const cfg = STATUS_CONFIG[booking.status];
   const date = new Date(booking.date);
 
   return (
-    <div className="bg-surface border border-line rounded-2xl p-5">
+    <div className="bg-surface border border-line p-5">
       {/* Header sa datumom i status badge */}
       <div className="flex items-start justify-between gap-3 mb-4 pb-4 border-b border-dashed border-line">
         <div className="flex-1 min-w-0">
-          <p className="text-lg font-bold tracking-tight text-ink leading-tight">
+          <p className="font-display text-2xl font-normal text-ink leading-tight">
             {formatBookingDate(date)}
           </p>
           <p className="text-xs text-ink-muted tabular-nums mt-1">
@@ -141,7 +148,7 @@ function BookingCard({ booking }: { booking: Booking }) {
           </p>
         </div>
         <span
-          className={`text-[0.55rem] uppercase tracking-[0.15em] font-bold px-2.5 py-1 rounded-full shrink-0 ${cfg.badgeClass}`}
+          className={`text-[0.55rem] uppercase tracking-[0.15em] font-bold px-2.5 py-1 shrink-0 ${cfg.badgeClass}`}
         >
           {cfg.label}
         </span>
@@ -173,6 +180,17 @@ function BookingCard({ booking }: { booking: Booking }) {
           &ldquo;{booking.note}&rdquo;
         </p>
       ) : null}
+
+      {/* Otkazivanje — samo predstojeći termini */}
+      {canCancel ? (
+        <div className="mt-4 pt-4 border-t border-dashed border-line">
+          <CancelBookingButton
+            bookingId={booking.id}
+            bookingDate={booking.date}
+            startTime={booking.startTime}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -200,7 +218,7 @@ function EmptyState({ tab }: { tab: TabKey }) {
 
   return (
     <div className="px-6 py-12 text-center">
-      <div className="inline-flex w-14 h-14 rounded-full bg-surface border border-line items-center justify-center mb-5">
+      <div className="inline-flex w-14 h-14 bg-surface border border-line items-center justify-center mb-5">
         <Calendar className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
       </div>
       <p className="text-ink font-semibold">{msg.title}</p>
@@ -208,7 +226,7 @@ function EmptyState({ tab }: { tab: TabKey }) {
       {msg.cta ? (
         <Link
           href="/zakazi"
-          className="inline-block mt-6 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
+          className="inline-block mt-6 bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors"
         >
           Zakažite termin
         </Link>

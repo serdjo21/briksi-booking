@@ -42,7 +42,7 @@ export function PriceFilter({
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 whitespace-nowrap text-[0.65rem] uppercase tracking-[0.15em] font-semibold transition-colors rounded-full border ${
+                className={`px-4 py-2 whitespace-nowrap text-[0.65rem] uppercase tracking-[0.15em] font-semibold transition-colors border ${
                   active
                     ? "bg-ink text-canvas border-ink"
                     : "bg-surface text-ink-muted border-line hover:border-line-bright"
@@ -79,12 +79,12 @@ export function PriceFilter({
                         {service.name}
                       </h3>
                       {isBestseller && (
-                        <span className="text-[0.55rem] uppercase tracking-[0.15em] font-bold bg-ferrari text-white px-2 py-0.5 rounded-full">
+                        <span className="text-[0.55rem] uppercase tracking-[0.15em] font-bold bg-ink text-canvas px-2 py-0.5">
                           Najprodavanije
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
+                    <p className="text-xs text-ink-muted mt-1.5 italic">
                       {service.description}
                     </p>
                     <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ink-dim mt-2 font-semibold">

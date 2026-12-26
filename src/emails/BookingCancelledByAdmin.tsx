@@ -69,7 +69,7 @@ export function BookingCancelledByAdmin({
             <Text style={contactText}>
               <a href="mailto:office@briksi.rs" style={contactLink}>office@briksi.rs</a>
               {" · "}
-              <a href="tel:+381111234567" style={contactLink}>+381 11 123 4567</a>
+              <a href="tel:+38166055758" style={contactLink}>+381 66 055 758</a>
             </Text>
           </Section>
 
@@ -77,7 +77,7 @@ export function BookingCancelledByAdmin({
 
           <Section style={footer}>
             <Text style={footerStrong}>Briksi Barbershop</Text>
-            <Text style={footerLine}>Backa 25, Zemun · 11080 Beograd</Text>
+            <Text style={footerLine}>Bačka 25, Zemun · 11080 Beograd</Text>
             <Text style={footerSmall}>
               Ovo je automatska poruka.
             </Text>
@@ -113,7 +113,7 @@ const ctaHint: React.CSSProperties = { color: "#999999", fontSize: "11px", lineH
 const contactBox: React.CSSProperties = { backgroundColor: "#fafafa", border: "1px solid #eeeeee", padding: "16px 20px", textAlign: "center", margin: "0 0 16px 0" };
 const contactTitle: React.CSSProperties = { color: "#999999", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 8px 0" };
 const contactText: React.CSSProperties = { color: "#666666", fontSize: "13px", margin: 0 };
-const contactLink: React.CSSProperties = { color: "#CC0000", textDecoration: "none", fontWeight: 600 };
+const contactLink: React.CSSProperties = { color: "#0a0a0a", textDecoration: "underline", fontWeight: 600 };
 const footer: React.CSSProperties = { textAlign: "center", padding: 0 };
 const footerStrong: React.CSSProperties = { color: "#0a0a0a", fontSize: "12px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 8px 0" };
 const footerLine: React.CSSProperties = { color: "#888888", fontSize: "12px", lineHeight: 1.6, margin: "4px 0" };

@@ -174,7 +174,7 @@ export function WorkingDayRow({ day }: Props) {
                 )}
               </ul>
               <div className="text-amber-700 mt-1.5">
-                Promjena je sačuvana, ali bi bilo dobro da kontaktiraš ove klijente.
+                Promena je sačuvana, ali bi bilo dobro da kontaktiraš ove klijente.
               </div>
             </div>
           </div>

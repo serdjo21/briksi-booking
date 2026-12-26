@@ -38,15 +38,15 @@ export function ChangePasswordForm() {
       className="px-6 space-y-4"
     >
       {generalError && (
-        <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
-          <p className="text-sm text-ferrari">{generalError}</p>
+        <div className="bg-danger/10 border border-danger/30 px-4 py-3">
+          <p className="text-sm text-danger">{generalError}</p>
         </div>
       )}
 
       {showSuccess && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-3 flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-700" />
-          <p className="text-sm text-emerald-900 font-medium">
+        <div className="bg-ok/10 border border-ok/30 px-4 py-3 flex items-center gap-2">
+          <Check className="w-4 h-4 text-ok" />
+          <p className="text-sm text-ok font-medium">
             Lozinka je uspešno promenjena.
           </p>
         </div>
@@ -77,7 +77,7 @@ export function ChangePasswordForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-ferrari"
+        className="w-full bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink py-4 mt-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none"
       >
         {isPending ? "Čuvanje..." : "Promeni lozinku"}
       </button>
@@ -116,10 +116,10 @@ function PasswordField({
           required
           autoComplete={autoComplete}
           aria-invalid={Boolean(error)}
-          className={`w-full px-4 py-3 pr-12 bg-surface-elevated border rounded-xl text-ink placeholder:text-ink-dim focus:outline-none transition-colors ${
+          className={`w-full px-4 py-3 pr-12 bg-surface-elevated border text-ink placeholder:text-ink-dim focus:outline-none transition-colors ${
             error
-              ? "border-ferrari focus:border-ferrari"
-              : "border-line focus:border-ferrari"
+              ? "border-danger focus:border-danger"
+              : "border-line focus:border-ink"
           }`}
         />
         <button
@@ -133,7 +133,7 @@ function PasswordField({
         </button>
       </div>
       {error ? (
-        <p className="mt-1.5 text-xs text-ferrari">{error}</p>
+        <p className="mt-1.5 text-xs text-danger">{error}</p>
       ) : hint ? (
         <p className="mt-1.5 text-xs text-ink-dim">{hint}</p>
       ) : null}

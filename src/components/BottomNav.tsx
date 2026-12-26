@@ -61,7 +61,7 @@ export function BottomNav() {
         {/* Pomerajući indikator */}
         {indicator.ready && (
           <span
-            className="absolute bottom-2 h-1 rounded-full bg-ferrari pointer-events-none transition-all duration-300 ease-out"
+            className="absolute top-0 h-px bg-ink pointer-events-none transition-all duration-300 ease-out"
             style={{
               left: `${indicator.left}px`,
               width: `${indicator.width}px`,
@@ -92,14 +92,14 @@ export function BottomNav() {
                 className="flex flex-col items-center justify-end flex-1 py-1 relative"
               >
                 <div
-                  className={`-mt-5 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  className={`-mt-5 w-14 h-14 flex items-center justify-center transition-all duration-300 ${
                     active
-                      ? "bg-ferrari shadow-[0_8px_20px_-6px_rgba(204,0,0,0.6)] scale-105"
-                      : "bg-ferrari shadow-[0_4px_12px_-4px_rgba(204,0,0,0.4)]"
+                      ? "bg-ink scale-105"
+                      : "bg-ink"
                   } ${isPending ? "animate-pulse-fast" : ""}`}
                 >
                   <Icon
-                    className={`w-6 h-6 text-white transition-transform ${
+                    className={`w-6 h-6 text-canvas transition-transform ${
                       isPending ? "animate-spin-slow" : ""
                     }`}
                     strokeWidth={2}

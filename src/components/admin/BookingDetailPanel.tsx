@@ -127,12 +127,12 @@ export function BookingDetailPanel({ booking, onClose }: Props) {
               {booking.firstName} {booking.lastName}
             </DetailRow>
             <DetailRow icon={Phone} label="Telefon">
-              <a href={`tel:${booking.phone}`} className="text-[#CC0000] hover:underline">
+              <a href={`tel:${booking.phone}`} className="text-neutral-900 underline underline-offset-2 hover:text-neutral-600">
                 {booking.phone}
               </a>
             </DetailRow>
             <DetailRow icon={Mail} label="Email">
-              <a href={`mailto:${booking.email}`} className="text-[#CC0000] hover:underline break-all">
+              <a href={`mailto:${booking.email}`} className="text-neutral-900 underline underline-offset-2 hover:text-neutral-600 break-all">
                 {booking.email}
               </a>
             </DetailRow>

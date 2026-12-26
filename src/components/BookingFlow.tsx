@@ -65,7 +65,7 @@ export function BookingFlow({
     <div className="pb-8">
       {/* Header */}
       <div className="px-6 pt-12 mb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Zakazivanje termina
         </h1>
       </div>
@@ -79,9 +79,9 @@ export function BookingFlow({
             return (
               <div key={n} className="flex items-center flex-1">
                 <div
-                  className={`w-8 h-8 flex items-center justify-center text-xs font-bold transition-colors rounded-full ${
+                  className={`w-8 h-8 flex items-center justify-center text-xs font-bold transition-colors ${
                     isActive
-                      ? "bg-ferrari text-white"
+                      ? "bg-ink text-canvas"
                       : isDone
                       ? "bg-ink text-canvas"
                       : "bg-surface text-ink-dim border border-line"
@@ -104,8 +104,8 @@ export function BookingFlow({
 
       {error && (
         <div className="px-6 mb-4">
-          <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
-            <p className="text-sm text-ferrari">
+          <div className="bg-danger/10 border border-danger/30 px-4 py-3">
+            <p className="text-sm text-danger">
               {errorMessages[error] ?? "Došlo je do greške."}
             </p>
           </div>
@@ -332,7 +332,7 @@ function Step2({
                     onClick={() =>
                       onSlotSelect({ start: slot.start, end: slot.end })
                     }
-                    className={`py-3 text-sm font-semibold tabular-nums rounded-full border transition-colors ${
+                    className={`py-3 text-sm font-semibold tabular-nums border transition-colors ${
                       isUnavailable
                         ? "bg-transparent text-ink-dim/40 border-line line-through cursor-not-allowed"
                         : isSelected
@@ -383,15 +383,13 @@ function Step3({
 
       {/* Summary */}
       <div className="px-6 mb-6">
-        <div className="bg-surface border border-line rounded-2xl p-5 relative overflow-hidden">
-          <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full border border-line-bright/40" />
-          <div className="absolute -top-2 -right-2 w-24 h-24 rounded-full border border-ferrari/20" />
+        <div className="bg-surface border border-line p-5 relative overflow-hidden">
 
           <div className="relative">
             <p className="text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim mb-3">
               Pregled rezervacije
             </p>
-            <p className="text-xl font-bold text-ink leading-tight">
+            <p className="font-display text-3xl font-normal text-ink leading-tight">
               {formatBookingDate(date)} u {slot.start}
             </p>
             <p className="text-sm text-ink-muted mt-2">
@@ -449,14 +447,14 @@ function Step3({
             name="note"
             rows={3}
             placeholder="Posebni zahtevi, alergije i slično."
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors resize-none"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors resize-none"
           />
         </div>
 
         <SubmitButton />
 
         <p className="text-xs text-ink-dim text-center pt-2">
-          Potvrda rezervacije biće poslata na Vašu email adresu nakon odobrenja.
+          Potvrda rezervacije stiže na Vašu email adresu.
         </p>
       </form>
     </div>
@@ -490,7 +488,7 @@ function Input({
         type={type}
         required={required}
         defaultValue={defaultValue}
-        className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+        className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
       />
     </div>
   );
@@ -503,11 +501,11 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 mt-2 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-ferrari"
+      className="w-full bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink py-4 mt-2 font-semibold uppercase tracking-[0.15em] text-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none"
     >
       {pending ? (
         <>
-          <span className="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+          <span className="inline-block w-4 h-4 border-2 border-canvas/30 border-t-canvas rounded-full animate-spin" />
           Zakazivanje...
         </>
       ) : (

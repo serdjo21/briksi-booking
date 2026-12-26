@@ -49,7 +49,7 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
 
           <Section style={footer}>
             <Text style={footerStrong}>Briksi Barbershop</Text>
-            <Text style={footerLine}>Backa 25, Zemun · 11080 Beograd</Text>
+            <Text style={footerLine}>Bačka 25, Zemun · 11080 Beograd</Text>
             <Text style={footerLine}>
               {" "}
               <a href="mailto:office@briksi.rs" style={footerLink}>office@briksi.rs</a>
@@ -82,5 +82,5 @@ const ctaPrimary: React.CSSProperties = { backgroundColor: "#0a0a0a", color: "#f
 const footer: React.CSSProperties = { textAlign: "center", padding: 0 };
 const footerStrong: React.CSSProperties = { color: "#0a0a0a", fontSize: "12px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 8px 0" };
 const footerLine: React.CSSProperties = { color: "#888888", fontSize: "12px", lineHeight: 1.6, margin: "4px 0" };
-const footerLink: React.CSSProperties = { color: "#CC0000", textDecoration: "none", fontWeight: 600 };
+const footerLink: React.CSSProperties = { color: "#0a0a0a", textDecoration: "underline", fontWeight: 600 };
 const footerSmall: React.CSSProperties = { color: "#bbbbbb", fontSize: "10px", marginTop: "16px", letterSpacing: "0.05em" };

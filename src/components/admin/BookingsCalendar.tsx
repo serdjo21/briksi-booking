@@ -110,7 +110,7 @@ export function BookingsCalendar({ bookings, blocks, onBookingClick }: Props) {
           Legenda:
         </span>
         <LegendItem color="#10b981" label="Potvrđeno" />
-        <LegendItem color="#fbbf24" label="Pending" />
+        <LegendItem color="#fbbf24" label="Na čekanju" />
         <LegendItem color="#3b82f6" label="Završeno" />
         <LegendItem color="#ef4444" label="Otkazano" />
         <LegendItem color={BLOCK_BG} label="Blokirano" striped />
@@ -126,7 +126,7 @@ export function BookingsCalendar({ bookings, blocks, onBookingClick }: Props) {
         }}
         buttonText={{
           today: "Danas",
-          week: "Sedmica",
+          week: "Nedelja",
           day: "Dan",
         }}
         events={events}
@@ -137,7 +137,7 @@ export function BookingsCalendar({ bookings, blocks, onBookingClick }: Props) {
         allDaySlot={false}
         nowIndicator={true}
         firstDay={1}
-        locale="sr"
+        locale="sr-Latn"
         height="auto"
         weekends={true}
         eventTimeFormat={{

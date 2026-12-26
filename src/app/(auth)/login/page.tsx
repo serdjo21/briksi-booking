@@ -12,8 +12,8 @@ export default async function LoginPage({
     <div>
       {/* Logo / Brand */}
       <div className="mb-10 text-center">
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
-          BRIKSI<span className="text-ferrari">.</span>
+        <h2 className="font-display text-5xl font-normal leading-none text-ink">
+          Briksi
         </h2>
         <p className="text-[0.6rem] tracking-[0.3em] uppercase text-ink-dim font-semibold mt-1">
           Barbershop · Zemun
@@ -22,7 +22,7 @@ export default async function LoginPage({
 
       {/* Naslov */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Prijava
         </h1>
         <p className="text-sm text-ink-muted mt-3">
@@ -44,7 +44,7 @@ export default async function LoginPage({
             id="email"
             required
             autoComplete="email"
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
           />
         </div>
 
@@ -61,13 +61,13 @@ export default async function LoginPage({
             id="password"
             required
             autoComplete="current-password"
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
           />
         </div>
 
         {params.error && (
-          <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
-            <p className="text-sm text-ferrari">
+          <div className="bg-danger/10 border border-danger/30 px-4 py-3">
+            <p className="text-sm text-danger">
               Neispravna email adresa ili lozinka.
             </p>
           </div>
@@ -75,7 +75,7 @@ export default async function LoginPage({
 
         <button
           type="submit"
-          className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full mt-2"
+          className="w-full bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors mt-2"
         >
           Prijavite se
         </button>
@@ -84,7 +84,7 @@ export default async function LoginPage({
       <div className="mt-8 text-center space-y-4">
         <p className="text-sm text-ink-muted">
           Nemate nalog?{" "}
-          <Link href="/register" className="text-ferrari font-semibold">
+          <Link href="/register" className="text-ink font-semibold underline underline-offset-4">
             Registrujte se
           </Link>
         </p>

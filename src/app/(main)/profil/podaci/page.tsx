@@ -22,7 +22,7 @@ export default async function PodaciPage() {
         >
           <ChevronLeft className="w-4 h-4" /> Profil
         </Link>
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Lični podaci
         </h1>
         <p className="text-sm text-ink-muted mt-3">

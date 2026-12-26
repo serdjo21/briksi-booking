@@ -183,7 +183,7 @@ export function SlideFormPanel({ slide, isOpen, maxOrder, onClose }: Props) {
             onClick={handleSubmit}
             disabled={isPending}
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 
-                       bg-[#CC0000] hover:bg-[#AA0000] disabled:opacity-50 
+                       bg-neutral-900 hover:bg-neutral-700 disabled:opacity-50 
                        text-white text-sm font-medium rounded-lg transition-colors"
           >
             {isPending ? (

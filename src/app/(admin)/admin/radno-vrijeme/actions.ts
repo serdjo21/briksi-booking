@@ -30,7 +30,7 @@ export async function updateWorkingDay(input: UpdateDayInput) {
       return { error: "Vremena su obavezna" };
     }
     if (input.openTime >= input.closeTime) {
-      return { error: "Vrijeme zatvaranja mora biti posle otvaranja" };
+      return { error: "Vreme zatvaranja mora biti posle otvaranja" };
     }
   }
   

@@ -22,17 +22,17 @@ export default async function ObrisiNalogPage() {
         >
           <ChevronLeft className="w-4 h-4" /> Profil
         </Link>
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Brisanje naloga
         </h1>
       </div>
 
       {/* Upozorenje kartica */}
       <div className="px-6 mb-6">
-        <div className="bg-ferrari/5 border border-ferrari/30 rounded-2xl p-5">
+        <div className="bg-danger/5 border border-danger/30 p-5">
           <div className="flex items-start gap-3 mb-3">
-            <div className="w-9 h-9 rounded-full bg-ferrari/10 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5 text-ferrari" />
+            <div className="w-9 h-9 bg-danger/10 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5 text-danger" />
             </div>
             <div>
               <p className="font-bold text-ink">Trajno brisanje naloga</p>
@@ -54,8 +54,8 @@ export default async function ObrisiNalogPage() {
               <li>
                 Predstojeće rezervacije ostaju aktivne, molimo Vas da ih{" "}
                 <Link
-                  href="/profil/rezervacije"
-                  className="text-ferrari font-semibold hover:underline"
+                  href="/termini"
+                  className="text-ink font-semibold underline underline-offset-4"
                 >
                   prvo otkažete
                 </Link>{" "}

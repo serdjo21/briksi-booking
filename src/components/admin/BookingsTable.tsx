@@ -48,7 +48,7 @@ export function BookingsTable({ bookings, onRowClick }: Props) {
                 <Td>
                   <div className="flex items-center gap-2">
                     {isToday(b.date) && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#CC0000]" 
+                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" 
                             title="Danas" />
                     )}
                     <span className={`text-neutral-900 ${isToday(b.date) ? "font-semibold" : "font-medium"}`}>
@@ -107,7 +107,7 @@ export function BookingsTable({ bookings, onRowClick }: Props) {
               <div>
                 <div className="flex items-center gap-2">
                   {isToday(b.date) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#CC0000]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
                   )}
                   <div className="text-sm font-semibold text-neutral-900">
                     {formatDate(b.date)}

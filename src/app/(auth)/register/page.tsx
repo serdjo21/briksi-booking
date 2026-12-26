@@ -19,8 +19,8 @@ export default async function RegisterPage({
     <div>
       {/* Logo / Brand */}
       <div className="mb-10 text-center">
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
-          BRIKSI<span className="text-ferrari">.</span>
+        <h2 className="font-display text-5xl font-normal leading-none text-ink">
+          Briksi
         </h2>
         <p className="text-[0.6rem] tracking-[0.3em] uppercase text-ink-dim font-semibold mt-1">
           Barbershop · Zemun
@@ -29,11 +29,11 @@ export default async function RegisterPage({
 
       {/* Naslov */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Registracija
         </h1>
         <p className="text-sm text-ink-muted mt-3">
-          Kreirajte nalog za pristup rezervacijama i sačuvanim stilovima.
+          Kreirajte nalog i pratite svoje rezervacije.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export default async function RegisterPage({
               id="firstName"
               required
               autoComplete="given-name"
-              className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
             />
           </div>
           <div>
@@ -68,7 +68,7 @@ export default async function RegisterPage({
               id="lastName"
               required
               autoComplete="family-name"
-              className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
             />
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function RegisterPage({
             id="email"
             required
             autoComplete="email"
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
           />
         </div>
 
@@ -104,7 +104,7 @@ export default async function RegisterPage({
             required
             autoComplete="tel"
             placeholder="+381 60 000 0000"
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
           />
         </div>
 
@@ -122,7 +122,7 @@ export default async function RegisterPage({
             required
             minLength={8}
             autoComplete="new-password"
-            className="w-full px-4 py-3 bg-surface-elevated border border-line rounded-xl text-ink placeholder:text-ink-dim focus:border-ferrari focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-surface-elevated border border-line text-ink placeholder:text-ink-dim focus:border-ink focus:outline-none transition-colors"
           />
           <p className="text-xs text-ink-dim mt-2">Najmanje 8 karaktera.</p>
         </div>
@@ -132,15 +132,15 @@ export default async function RegisterPage({
             type="checkbox"
             name="consent"
             required
-            className="mt-1 accent-ferrari w-4 h-4 shrink-0"
+            className="mt-1 accent-white w-4 h-4 shrink-0"
           />
           <span className="text-xs text-ink-muted leading-relaxed">
             Saglasan sam sa obradom ličnih podataka u svrhu rezervacije i komunikacije, u skladu sa{" "}
-            <Link href="/profil/uslovi" className="text-ink underline">
+            <Link href="https://www.briksi.rs/uslovi-koriscenja" target="_blank" className="text-ink underline">
               Uslovima korišćenja
             </Link>{" "}
             i{" "}
-            <Link href="/profil/privatnost" className="text-ink underline">
+            <Link href="https://www.briksi.rs/politika-privatnosti" target="_blank" className="text-ink underline">
               Politikom privatnosti
             </Link>
             .
@@ -148,8 +148,8 @@ export default async function RegisterPage({
         </label>
 
         {params.error && (
-          <div className="bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
-            <p className="text-sm text-ferrari">
+          <div className="bg-danger/10 border border-danger/30 px-4 py-3">
+            <p className="text-sm text-danger">
               {errorMessages[params.error] ?? "Došlo je do greške."}
             </p>
           </div>
@@ -157,7 +157,7 @@ export default async function RegisterPage({
 
         <button
           type="submit"
-          className="w-full bg-ferrari hover:bg-ferrari-dark text-white py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full mt-2"
+          className="w-full bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink py-4 font-semibold uppercase tracking-[0.15em] text-xs transition-colors mt-2"
         >
           Kreirajte nalog
         </button>
@@ -166,7 +166,7 @@ export default async function RegisterPage({
       <div className="mt-8 text-center space-y-4">
         <p className="text-sm text-ink-muted">
           Već imate nalog?{" "}
-          <Link href="/login" className="text-ferrari font-semibold">
+          <Link href="/login" className="text-ink font-semibold underline underline-offset-4">
             Prijavite se
           </Link>
         </p>

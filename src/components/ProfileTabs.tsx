@@ -55,8 +55,8 @@ const STATUS_CONFIG: Record<BookingStatus, StatusConfig> = {
   },
   CANCELLED: {
     label: "Otkazano",
-    borderClass: "border-l-ferrari",
-    badgeClass: "bg-ferrari",
+    borderClass: "border-l-danger",
+    badgeClass: "bg-danger",
   },
 };
 
@@ -104,14 +104,14 @@ export function ProfileTabs({
                 {counts[key] > 0 ? (
                   <span
                     className={`ml-1.5 tabular-nums ${
-                      isActive ? "text-ferrari" : ""
+                      isActive ? "text-danger" : ""
                     }`}
                   >
                     {counts[key]}
                   </span>
                 ) : null}
                 {isActive ? (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-ferrari" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-danger" />
                 ) : null}
               </button>
             );
@@ -209,7 +209,7 @@ function EmptyState({ tab }: { tab: TabKey }) {
       {msg.cta ? (
         <Link
           href="/zakazi"
-          className="inline-block mt-6 bg-ferrari hover:bg-ferrari-dark text-white px-6 py-3 font-semibold uppercase tracking-wider text-xs transition-colors"
+          className="inline-block mt-6 bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink px-6 py-3 font-semibold uppercase tracking-wider text-xs transition-colors"
         >
           Zakaži sad
         </Link>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Cormorant_Garamond } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 
@@ -8,10 +8,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-playfair",
-  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0d0c",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -52,7 +52,7 @@ export default function RootLayout({
 }) {
   return (
     <ViewTransitions>
-      <html lang="sr" className={`${inter.variable} ${playfair.variable}`}>
+      <html lang="sr" className={`${inter.variable} ${cormorant.variable}`}>
         <body className="font-sans bg-canvas text-ink antialiased">
           {children}
         </body>

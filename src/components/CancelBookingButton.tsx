@@ -47,7 +47,7 @@ export function CancelBookingButton({
     <>
       <button
   onClick={() => setShowConfirm(true)}
-  className="text-[0.62rem] uppercase tracking-[0.2em] text-ferrari hover:text-ferrari-dark font-semibold transition-colors"
+  className="text-[0.62rem] uppercase tracking-[0.2em] text-danger hover:text-ink font-semibold transition-colors"
 >
   Otkaži rezervaciju
 </button>
@@ -58,7 +58,7 @@ export function CancelBookingButton({
     onClick={() => !isPending && setShowConfirm(false)}
   >
     <div
-      className="bg-canvas border border-line w-full max-w-md rounded-2xl p-6 relative shadow-2xl"
+      className="bg-canvas border border-line w-full max-w-md p-6 relative shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <button
@@ -71,11 +71,11 @@ export function CancelBookingButton({
       </button>
 
       <div className="flex items-start gap-3 mb-4 pr-8">
-        <div className="w-10 h-10 rounded-full bg-ferrari/10 flex items-center justify-center shrink-0">
-          <AlertTriangle className="w-5 h-5 text-ferrari" />
+        <div className="w-10 h-10 bg-danger/10 flex items-center justify-center shrink-0">
+          <AlertTriangle className="w-5 h-5 text-danger" />
         </div>
         <div>
-          <h3 className="font-bold text-ink text-lg leading-tight">
+          <h3 className="font-display text-2xl font-normal text-ink leading-tight">
             Otkazati rezervaciju?
           </h3>
           <p className="text-sm text-ink-muted mt-2 leading-relaxed">
@@ -85,8 +85,8 @@ export function CancelBookingButton({
       </div>
 
       {error && (
-        <div className="mb-4 bg-ferrari/10 border border-ferrari/30 rounded-lg px-4 py-3">
-          <p className="text-sm text-ferrari">{error}</p>
+        <div className="mb-4 bg-danger/10 border border-danger/30 px-4 py-3">
+          <p className="text-sm text-danger">{error}</p>
         </div>
       )}
 
@@ -94,14 +94,14 @@ export function CancelBookingButton({
         <button
           onClick={() => setShowConfirm(false)}
           disabled={isPending}
-          className="flex-1 py-3 border border-line text-ink font-semibold uppercase tracking-[0.15em] text-xs rounded-full hover:bg-surface transition-colors disabled:opacity-60"
+          className="flex-1 py-3 border border-line text-ink font-semibold uppercase tracking-[0.15em] text-xs hover:bg-surface transition-colors disabled:opacity-60"
         >
           Odustani
         </button>
         <button
           onClick={handleCancel}
           disabled={isPending}
-          className="flex-1 py-3 bg-ferrari hover:bg-ferrari-dark text-white font-semibold uppercase tracking-[0.15em] text-xs rounded-full transition-colors disabled:opacity-60"
+          className="flex-1 py-3 border border-danger text-danger hover:bg-danger hover:text-canvas font-semibold uppercase tracking-[0.15em] text-xs transition-colors disabled:opacity-60"
         >
           {isPending ? "Otkazivanje..." : "Da, otkaži"}
         </button>

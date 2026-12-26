@@ -55,7 +55,7 @@ export default async function AdminDashboardPage() {
         {/* Ova sedmica */}
         <StatCard 
           icon={TrendingUp} 
-          label="Ova sedmica" 
+          label="Ova nedelja" 
           value={`${stats.week.occupancy}%`}
           sub={`${stats.week.count} ${stats.week.count === 1 ? "rezervacija" : "rezervacija"}`}
         />
@@ -153,7 +153,7 @@ export default async function AdminDashboardPage() {
                     </div>
                     <div className="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#CC0000] rounded-full transition-all"
+                        className="h-full bg-neutral-900 rounded-full transition-all"
                         style={{ width: `${s.percentage}%` }}
                       />
                     </div>
@@ -187,7 +187,7 @@ function StatCard({
   return (
     <div className={`
       bg-white rounded-xl p-5 border 
-      ${highlight ? "border-[#CC0000]/30" : "border-neutral-200"}
+      ${highlight ? "border-neutral-900" : "border-neutral-200"}
     `}>
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-medium tracking-wider uppercase text-neutral-500">
@@ -196,7 +196,7 @@ function StatCard({
         <Icon 
           size={18} 
           strokeWidth={1.75} 
-          className={highlight ? "text-[#CC0000]" : "text-neutral-400"} 
+          className={highlight ? "text-neutral-900" : "text-neutral-400"} 
         />
       </div>
       <div className="text-2xl font-semibold text-neutral-900">{value}</div>

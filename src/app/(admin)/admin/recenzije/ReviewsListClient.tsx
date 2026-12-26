@@ -139,7 +139,7 @@ function TabButton({
       className={`
         px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
         ${active 
-          ? "border-[#CC0000] text-neutral-900" 
+          ? "border-neutral-900 text-neutral-900" 
           : "border-transparent text-neutral-500 hover:text-neutral-900"
         }
       `}
@@ -150,7 +150,7 @@ function TabButton({
           <span className={`
             inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-xs font-semibold
             ${active 
-              ? "bg-[#CC0000] text-white"
+              ? "bg-neutral-900 text-white"
               : highlight
                 ? "bg-amber-100 text-amber-700"
                 : "bg-neutral-100 text-neutral-600"

@@ -134,7 +134,7 @@ export function HomeSlidesListClient({ initialSlides }: Props) {
         
         <button
           onClick={handleNew}
-          className="flex items-center gap-2 px-4 py-2 bg-[#CC0000] hover:bg-[#AA0000]
+          className="flex items-center gap-2 px-4 py-2 bg-neutral-900 hover:bg-neutral-700
                      text-white text-sm font-medium rounded-lg transition-colors"
         >
           <Plus size={16} />
@@ -155,7 +155,7 @@ export function HomeSlidesListClient({ initialSlides }: Props) {
           </p>
           <button
             onClick={handleNew}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#CC0000] hover:bg-[#AA0000]
+            className="inline-flex items-center gap-2 px-4 py-2 bg-neutral-900 hover:bg-neutral-700
                        text-white text-sm font-medium rounded-lg transition-colors"
           >
             <Plus size={16} />

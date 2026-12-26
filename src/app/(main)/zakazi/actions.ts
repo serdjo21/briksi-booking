@@ -132,7 +132,7 @@ export async function createBookingAction(formData: FormData) {
     uid: id,
     title: `${service.name} · Briksi`,
     description: `Rezervacija u Briksi Barbershop\n\nUsluga: ${service.name}\nTrajanje: ${service.durationMinutes} min\nCena: ${priceFormatted} RSD`,
-    location: "Backa 25, Zemun, 11080 Beograd",
+    location: "Bačka 25, Zemun, 11080 Beograd",
     startDate: date,
     startTime,
     endTime,

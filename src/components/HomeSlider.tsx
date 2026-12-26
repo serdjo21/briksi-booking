@@ -27,24 +27,22 @@ export function HomeSlider({ slides }: { slides: Slide[] }) {
     };
   }, [emblaApi]);
 
-  if (!slides.length) return null;
-
   return (
-    <div className="relative w-full">
+    <div className={`relative w-full ${slides.length ? "" : "h-80"}`}>
       {/* Slider container */}
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
-          {slides.map((slide) => (
+          {slides.map((slide, i) => (
             <div
               key={slide.id}
-              className="relative flex-[0_0_100%] aspect-[3/4]"
+              className="relative flex-[0_0_100%] aspect-[4/5]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={slide.imageUrl}
                 alt={slide.alt}
                 className="w-full h-full object-cover"
-                loading="lazy"
+                loading={i === 0 ? "eager" : "lazy"}
               />
               {/* Gradient overlay od dna nagore */}
               <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent" />
@@ -53,28 +51,13 @@ export function HomeSlider({ slides }: { slides: Slide[] }) {
         </div>
       </div>
 
-      {/* Brand logo gore desno */}
-      <div className="absolute top-6 right-6 z-10">
-        <p className="text-base font-bold tracking-tight text-white">
-          BRIKSI<span className="text-ferrari">.</span>
+      {/* Naslov preko slike — isti potpis kao na briksi.rs */}
+      <div className="absolute inset-x-0 bottom-0 px-6 pb-12 z-10 text-center">
+        <p className="font-display text-7xl font-normal leading-none text-white">
+          BRIKSI
         </p>
-      </div>
-
-      {/* Eyebrow gore levo */}
-      <div className="absolute top-6 left-6 z-10">
-        <p className="text-[0.55rem] tracking-[0.3em] uppercase text-white/70 font-semibold">
+        <p className="text-[0.6rem] tracking-[0.4em] uppercase text-white/70 font-medium mt-4">
           Barbershop · Zemun
-        </p>
-      </div>
-
-      {/* Naslov preko slike na dnu */}
-      <div className="absolute bottom-0 left-0 right-0 px-6 pb-12 z-10">
-        <h1 className="text-4xl font-bold tracking-tight text-white leading-[1.05] max-w-[280px]">
-          Šišanje koje{" "}
-          <span className="text-ferrari">pamtiš</span>.
-        </h1>
-        <p className="text-sm text-white/70 mt-3 max-w-[260px]">
-          Ubedljivo za dlaku bolji!
         </p>
       </div>
 
@@ -86,7 +69,7 @@ export function HomeSlider({ slides }: { slides: Slide[] }) {
               key={i}
               onClick={() => emblaApi?.scrollTo(i)}
               aria-label={`Slajd ${i + 1}`}
-              className={`h-1 transition-all rounded-full ${
+              className={`h-1 transition-all ${
                 i === selectedIndex
                   ? "w-6 bg-white"
                   : "w-1 bg-white/40"

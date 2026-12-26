@@ -3,8 +3,8 @@ export default function CeneLoading() {
     <div className="pb-8 animate-in fade-in duration-300">
       {/* Header skeleton */}
       <div className="px-6 pt-12 mb-8">
-        <div className="h-10 w-40 rounded-lg shimmer" />
-        <div className="h-3 w-56 rounded shimmer mt-4" />
+        <div className="h-10 w-40 shimmer" />
+        <div className="h-3 w-56 shimmer mt-4" />
       </div>
 
       {/* Filter pills skeleton */}
@@ -13,7 +13,7 @@ export default function CeneLoading() {
           {[60, 80, 70, 90, 65].map((width, i) => (
             <div
               key={i}
-              className="h-8 rounded-full shimmer shrink-0"
+              className="h-8 shimmer shrink-0"
               style={{ width: `${width}px` }}
             />
           ))}
@@ -40,27 +40,27 @@ function SkeletonServiceRow({ index }: { index: number }) {
     <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-line">
       <div className="flex gap-4 flex-1 min-w-0">
         {/* Numeracija */}
-        <div className="h-3 w-5 rounded shimmer mt-1.5 shrink-0" />
+        <div className="h-3 w-5 shimmer mt-1.5 shrink-0" />
 
         <div className="flex-1 min-w-0 space-y-2">
           {/* Naslov usluge */}
-          <div className={`h-4 ${titleWidths[index % titleWidths.length]} rounded shimmer`} />
+          <div className={`h-4 ${titleWidths[index % titleWidths.length]} shimmer`} />
 
           {/* Opis - dva reda */}
           <div className="space-y-1.5 pt-1">
-            <div className={`h-2.5 ${descWidths[index % descWidths.length]} rounded shimmer`} />
-            <div className="h-2.5 w-3/4 rounded shimmer" />
+            <div className={`h-2.5 ${descWidths[index % descWidths.length]} shimmer`} />
+            <div className="h-2.5 w-3/4 shimmer" />
           </div>
 
           {/* Trajanje */}
-          <div className="h-2.5 w-12 rounded shimmer mt-2" />
+          <div className="h-2.5 w-12 shimmer mt-2" />
         </div>
       </div>
 
       {/* Cena desno */}
       <div className="flex items-baseline gap-1.5 shrink-0">
-        <div className={`h-4 ${priceWidths[index % priceWidths.length]} rounded shimmer`} />
-        <div className="h-2.5 w-7 rounded shimmer" />
+        <div className={`h-4 ${priceWidths[index % priceWidths.length]} shimmer`} />
+        <div className="h-2.5 w-7 shimmer" />
       </div>
     </div>
   );

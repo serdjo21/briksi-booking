@@ -17,7 +17,7 @@ export default async function CenePage() {
   return (
     <div className="pb-8">
       <div className="px-6 pt-12 mb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Cenovnik
         </h1>
         <p className="text-sm text-ink-muted mt-3">

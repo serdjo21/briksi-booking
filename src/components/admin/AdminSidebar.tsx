@@ -36,8 +36,8 @@ export function AdminSidebar() {
       {/* Logo */}
       <div className="px-6 py-7 border-b border-neutral-800">
         <Link href="/admin" className="block">
-          <div className="text-lg font-bold tracking-[0.35em] text-white">
-            BRIKSI
+          <div className="font-display text-3xl font-normal leading-none text-white">
+            Briksi
           </div>
           <div className="text-[0.6rem] tracking-[0.3em] text-neutral-500 mt-1">
             ADMIN PANEL
@@ -66,7 +66,7 @@ export function AdminSidebar() {
               `}
             >
               {isActive && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#CC0000] rounded-r" />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-white rounded-r" />
               )}
               <Icon size={18} strokeWidth={1.75} />
               <span>{item.label}</span>
@@ -90,7 +90,7 @@ export function AdminSidebar() {
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm 
-                     text-neutral-400 hover:bg-red-950/30 hover:text-red-400 
+                     text-neutral-400 hover:bg-neutral-900 hover:text-white 
                      transition-all duration-150"
         >
           <LogOut size={18} strokeWidth={1.75} />

@@ -21,15 +21,15 @@ export default async function ProfilPage() {
     <div className="pb-8">
       {/* Header */}
       <div className="px-6 pt-12">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Profil
         </h1>
       </div>
 
       {/* User info card */}
       <div className="px-6 mt-8">
-        <div className="bg-surface border border-line rounded-2xl p-5 flex items-center gap-4">
-          <div className="w-14 h-14 bg-canvas border border-line-bright rounded-full flex items-center justify-center text-ink font-bold text-base shrink-0">
+        <div className="bg-surface border border-line p-5 flex items-center gap-4">
+          <div className="w-14 h-14 bg-canvas border border-line-bright flex items-center justify-center text-ink font-bold text-base shrink-0">
             {initials.toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
@@ -54,12 +54,9 @@ export default async function ProfilPage() {
           Nalog
         </p>
         <div className="border-t border-line">
-          <div className="border-t border-line">
-          <ProfileMenuItem href="/profil/rezervacije" label="Moje rezervacije" />
+          <ProfileMenuItem href="/termini" label="Moji termini" />
           <ProfileMenuItem href="/profil/podaci" label="Lični podaci" />
-          <ProfileMenuItem href="/profil/stilovi" label="Sačuvani stilovi" />
-         <ProfileMenuItem href="/profil/lozinka" label="Promena lozinke" />
-    </div>
+          <ProfileMenuItem href="/profil/lozinka" label="Promena lozinke" />
         </div>
       </div>
 
@@ -80,8 +77,8 @@ export default async function ProfilPage() {
           Pravno
         </p>
         <div className="border-t border-line">
-          <ProfileMenuItem href="/profil/uslovi" label="Uslovi korišćenja" />
-          <ProfileMenuItem href="/profil/privatnost" label="Zaštita podataka" />
+          <ProfileMenuItem href="https://www.briksi.rs/uslovi-koriscenja" label="Uslovi korišćenja" />
+          <ProfileMenuItem href="https://www.briksi.rs/politika-privatnosti" label="Zaštita podataka" />
         </div>
       </div>
 
@@ -114,25 +111,25 @@ function GuestProfile() {
   return (
     <div className="pb-8">
       <div className="px-6 pt-12">
-        <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
           Profil
         </h1>
       </div>
 
       <div className="px-6 mt-12 text-center">
-        <div className="inline-flex w-14 h-14 rounded-full bg-surface border border-line items-center justify-center mb-5">
+        <div className="inline-flex w-14 h-14 bg-surface border border-line items-center justify-center mb-5">
           <UserIcon className="w-6 h-6 text-ink-dim" strokeWidth={1.5} />
         </div>
         <p className="text-ink font-semibold text-base">
           Prijavite se za pristup profilu
         </p>
         <p className="text-sm text-ink-muted mt-2 max-w-xs mx-auto leading-relaxed">
-          Sve Vaše rezervacije, stilovi i podaci na jednom mestu.
+          Sve Vaše rezervacije i podaci na jednom mestu.
         </p>
 
         <Link
           href="/login"
-          className="inline-block mt-8 bg-ferrari hover:bg-ferrari-dark text-white px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors rounded-full"
+          className="inline-block mt-8 bg-ink text-canvas border border-ink hover:bg-transparent hover:text-ink px-8 py-3 font-semibold uppercase tracking-[0.15em] text-xs transition-colors"
         >
           Prijavite se
         </Link>
@@ -161,8 +158,8 @@ function GuestProfile() {
           Pravno
         </p>
         <div className="border-t border-line">
-          <ProfileMenuItem href="/profil/uslovi" label="Uslovi korišćenja" />
-          <ProfileMenuItem href="/profil/privatnost" label="Zaštita podataka" />
+          <ProfileMenuItem href="https://www.briksi.rs/uslovi-koriscenja" label="Uslovi korišćenja" />
+          <ProfileMenuItem href="https://www.briksi.rs/politika-privatnosti" label="Zaštita podataka" />
         </div>
       </div>
     </div>

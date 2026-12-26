@@ -26,11 +26,11 @@ export async function blockSlot(input: BlockSlotInput) {
   await requireAdmin();
   
   if (!input.date || !input.startTime || !input.endTime) {
-    return { error: "Datum i vrijeme su obavezni" };
+    return { error: "Datum i vreme su obavezni" };
   }
   
   if (input.startTime >= input.endTime) {
-    return { error: "Vrijeme završetka mora biti posle vremena početka" };
+    return { error: "Vreme završetka mora biti posle vremena početka" };
   }
   
   try {
@@ -50,7 +50,7 @@ export async function blockSlot(input: BlockSlotInput) {
     return { success: true };
   } catch (error) {
     console.error("Greška pri blokiranju:", error);
-    return { error: "Nije moguće blokirati vrijeme" };
+    return { error: "Nije moguće blokirati vreme" };
   }
 }
 

@@ -3,17 +3,17 @@ export default function ProfilLoading() {
     <div className="pb-8 animate-in fade-in duration-300">
       {/* Header skeleton */}
       <div className="px-6 pt-12">
-        <div className="h-10 w-32 rounded-lg shimmer" />
+        <div className="h-10 w-32 shimmer" />
       </div>
 
       {/* User info card skeleton */}
       <div className="px-6 mt-8">
-        <div className="bg-surface border border-line rounded-2xl p-5 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full shimmer shrink-0" />
+        <div className="bg-surface border border-line p-5 flex items-center gap-4">
+          <div className="w-14 h-14 shimmer shrink-0" />
           <div className="flex-1 min-w-0 space-y-2">
-            <div className="h-4 w-40 rounded shimmer" />
-            <div className="h-3 w-52 rounded shimmer" />
-            <div className="h-3 w-32 rounded shimmer" />
+            <div className="h-4 w-40 shimmer" />
+            <div className="h-3 w-52 shimmer" />
+            <div className="h-3 w-32 shimmer" />
           </div>
         </div>
       </div>
@@ -46,7 +46,7 @@ function SkeletonSection({
   return (
     <div className="mt-8">
       <div className="px-6 mb-3">
-        <div className={`h-2.5 ${labelWidth} rounded shimmer`} />
+        <div className={`h-2.5 ${labelWidth} shimmer`} />
       </div>
       <div className="border-t border-line">
         {Array.from({ length: rows }).map((_, i) => (
@@ -61,10 +61,10 @@ function SkeletonRow() {
   return (
     <div className="flex items-center justify-between px-6 py-4 border-b border-line">
       <div className="flex items-center gap-3">
-        <div className="w-4 h-4 rounded shimmer" />
-        <div className="h-4 w-28 rounded shimmer" />
+        <div className="w-4 h-4 shimmer" />
+        <div className="h-4 w-28 shimmer" />
       </div>
-      <div className="w-3 h-3 rounded shimmer" />
+      <div className="w-3 h-3 shimmer" />
     </div>
   );
 }

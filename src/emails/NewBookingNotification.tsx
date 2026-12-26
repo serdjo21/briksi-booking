@@ -164,7 +164,7 @@ function DetailRow({
               ...detailValue,
               fontSize: highlight ? "18px" : "14px",
               fontWeight: highlight || bold ? 700 : 500,
-              color: highlight ? "#CC0000" : "#0a0a0a",
+              color: highlight ? "#0a0a0a" : "#0a0a0a",
             }}>
               {value}
             </Text>
@@ -179,18 +179,18 @@ const body: React.CSSProperties = { backgroundColor: "#f5f5f5", fontFamily: '"In
 const container: React.CSSProperties = { maxWidth: "560px", margin: "0 auto", backgroundColor: "#ffffff", padding: "40px 32px" };
 const brand: React.CSSProperties = { textAlign: "center", paddingBottom: "8px" };
 const brandText: React.CSSProperties = { color: "#0a0a0a", fontSize: "24px", fontWeight: 800, letterSpacing: "0.2em", margin: 0 };
-const brandSub: React.CSSProperties = { color: "#CC0000", fontSize: "9px", fontWeight: 700, letterSpacing: "0.35em", margin: "4px 0 0 0" };
+const brandSub: React.CSSProperties = { color: "#0a0a0a", fontSize: "9px", fontWeight: 700, letterSpacing: "0.35em", margin: "4px 0 0 0" };
 const hrTop: React.CSSProperties = { borderColor: "#eeeeee", borderTop: "1px solid #eeeeee", borderBottom: "none", margin: "24px 0" };
 const hrBottom: React.CSSProperties = { borderColor: "#eeeeee", borderTop: "1px solid #eeeeee", borderBottom: "none", margin: "32px 0 24px 0" };
 const hero: React.CSSProperties = { backgroundColor: "#0a0a0a", padding: "32px 24px", textAlign: "center", margin: "0 0 24px 0" };
-const heroLabel: React.CSSProperties = { color: "#CC0000", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", margin: "0 0 16px 0" };
+const heroLabel: React.CSSProperties = { color: "#a1a1a1", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", margin: "0 0 16px 0" };
 const heroTime: React.CSSProperties = { color: "#ffffff", fontSize: "56px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 8px 0" };
 const heroDate: React.CSSProperties = { color: "#cccccc", fontSize: "14px", fontWeight: 500, margin: "0 0 4px 0" };
 const heroService: React.CSSProperties = { color: "#888888", fontSize: "12px", fontWeight: 500, margin: 0, letterSpacing: "0.05em" };
 const clientCard: React.CSSProperties = { backgroundColor: "#fafafa", border: "1px solid #eeeeee", padding: "20px", margin: "0 0 16px 0" };
 const cardLabel: React.CSSProperties = { color: "#999999", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 8px 0" };
 const clientName: React.CSSProperties = { color: "#0a0a0a", fontSize: "20px", fontWeight: 700, margin: "0 0 4px 0" };
-const contactLink: React.CSSProperties = { color: "#CC0000", fontSize: "14px", fontWeight: 600, textDecoration: "none", display: "inline-block", padding: "4px 0" };
+const contactLink: React.CSSProperties = { color: "#0a0a0a", fontSize: "14px", fontWeight: 600, textDecoration: "underline", display: "inline-block", padding: "4px 0" };
 const noteBox: React.CSSProperties = { backgroundColor: "#fffbe6", border: "1px solid #f5e6a8", padding: "16px 20px", margin: "0 0 16px 0", borderLeft: "3px solid #d4a017" };
 const noteLabel: React.CSSProperties = { color: "#a07a00", fontSize: "10px", fontWeight: 700, letterSpacing: "0.25em", margin: "0 0 6px 0" };
 const noteText: React.CSSProperties = { color: "#5a4a00", fontSize: "13px", lineHeight: 1.6, margin: 0, fontStyle: "italic" };
@@ -202,6 +202,6 @@ const statCell: React.CSSProperties = { width: "50%", textAlign: "center", paddi
 const statValue: React.CSSProperties = { color: "#0a0a0a", fontSize: "28px", fontWeight: 800, margin: 0, lineHeight: 1 };
 const statLabel: React.CSSProperties = { color: "#999999", fontSize: "10px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", margin: "6px 0 0 0" };
 const ctaWrap: React.CSSProperties = { textAlign: "center", padding: "8px 0 24px 0" };
-const ctaPrimary: React.CSSProperties = { backgroundColor: "#CC0000", color: "#ffffff", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", padding: "14px 36px", borderRadius: "0px", textDecoration: "none", display: "inline-block" };
+const ctaPrimary: React.CSSProperties = { backgroundColor: "#0a0a0a", color: "#ffffff", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", padding: "14px 36px", borderRadius: "0px", textDecoration: "none", display: "inline-block" };
 const footer: React.CSSProperties = { textAlign: "center", padding: 0 };
 const footerSmall: React.CSSProperties = { color: "#bbbbbb", fontSize: "10px", letterSpacing: "0.05em" };

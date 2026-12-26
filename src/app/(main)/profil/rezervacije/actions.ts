@@ -67,7 +67,7 @@ export async function cancelBookingAction(bookingId: string) {
     },
   });
 
-  revalidatePath("/profil/rezervacije");
+  revalidatePath("/termini");
   revalidatePath("/admin/rezervacije"); // Ivan vidi promenu
 
   return { success: true };

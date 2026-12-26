@@ -58,14 +58,14 @@ export default async function ProfileSlugPage({
         <ChevronLeft className="w-4 h-4" /> Nazad
       </Link>
 
-      <h1 className="text-4xl font-bold tracking-tight text-ink leading-[1.05]">
+      <h1 className="font-display text-5xl font-normal tracking-tight text-ink leading-none">
         {page.title}
       </h1>
       <p className="text-sm text-ink-muted mt-4 leading-relaxed max-w-sm">
         {page.description}
       </p>
 
-      <div className="mt-8 inline-block px-3 py-1.5 bg-surface border border-line rounded-full">
+      <div className="mt-8 inline-block px-3 py-1.5 bg-surface border border-line">
         <p className="text-[0.6rem] tracking-[0.2em] uppercase text-ink-dim font-semibold">
           Uskoro
         </p>
