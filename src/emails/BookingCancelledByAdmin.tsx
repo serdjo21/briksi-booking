@@ -69,7 +69,7 @@ export function BookingCancelledByAdmin({
             <Text style={contactText}>
               <a href="mailto:office@briksi.rs" style={contactLink}>office@briksi.rs</a>
               {" · "}
-              <a href="tel:+38166055758" style={contactLink}>+381 66 055 758</a>
+              <a href="tel:+381648036363" style={contactLink}>+381 64 8036363</a>
             </Text>
           </Section>
 

@@ -164,7 +164,7 @@ export async function createBookingAction(formData: FormData) {
 
   // 2. Ivanu — obaveštenje
   sendEmail({
-    to: process.env.ADMIN_EMAIL ?? "office@briksi.rs",
+    to: process.env.ADMIN_EMAIL || "office@briksi.rs",
     subject: `Nova rezervacija: ${firstName} ${lastName} — ${dateLabel.replace(/\.$/, "")} u ${startTime}`,
     react: NewBookingNotification({
       clientFirstName: firstName,

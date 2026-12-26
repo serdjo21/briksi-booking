@@ -33,9 +33,9 @@ export default async function LokacijaPage() {
 
       <div className="mb-8">
         <p className="px-6 text-[0.6rem] tracking-[0.25em] uppercase text-ink-dim font-semibold mb-3">Kontakt</p>
-        <a href="tel:+38166055758" className="flex items-center gap-3 px-6 py-4 border-b border-line hover:bg-surface transition-colors">
+        <a href="tel:+381648036363" className="flex items-center gap-3 px-6 py-4 border-b border-line hover:bg-surface transition-colors">
           <Phone className="w-5 h-5 text-ink-muted shrink-0" />
-          <p className="text-ink font-medium text-sm">+381 66 055 758</p>
+          <p className="text-ink font-medium text-sm">+381 64 8036363</p>
         </a>
         <a href="mailto:office@briksi.rs" className="flex items-center gap-3 px-6 py-4 border-b border-line hover:bg-surface transition-colors">
           <Mail className="w-5 h-5 text-ink-muted shrink-0" />

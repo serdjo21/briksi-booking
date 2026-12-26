@@ -3,7 +3,7 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = process.env.RESEND_FROM ?? "Briksi <noreply@briksi.rs>";
+const FROM = process.env.RESEND_FROM || "Briksi <noreply@briksi.rs>";
 const DRY_RUN = process.env.EMAIL_DRY_RUN === "true";
 
 type SendEmailParams = {
